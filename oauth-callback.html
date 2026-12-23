@@ -3,22 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connexion — Kakeibō Pro</title>
+  <title>Kakeibō Pro</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #F8F7F4; color: #14171F; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #F8F7F4; color: #14171F; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
     .card { background: #fff; border: 1px solid #E6E4DD; border-radius: 20px; padding: 28px 24px; max-width: 360px; width: 100%; }
     a { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #254EDB; color: #fff; text-decoration: none; border-radius: 14px; font-weight: 700; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1 style="margin:0 0 8px;font-size:18px;">Retour vers Kakeibō Pro…</h1>
-    <p style="margin:0;font-size:13px;color:#64748B;">Si l'application ne s'ouvre pas automatiquement, appuyez sur le bouton ci-dessous.</p>
+    <h1 id="tTitle" style="margin:0 0 8px;font-size:18px;">Retour vers Kakeibō Pro…</h1>
+    <p id="tDesc" style="margin:0;font-size:13px;color:#64748B;">Si l'application ne s'ouvre pas automatiquement, appuyez sur le bouton ci-dessous.</p>
     <a id="openAppBtn" href="kakeibopro://oauth-callback">Ouvrir Kakeibō Pro</a>
   </div>
   <script>
+    const I18N = {
+      fr: { title: 'Retour vers Kakeibō Pro…', desc: 'Si l\'application ne s\'ouvre pas automatiquement, appuyez sur le bouton ci-dessous.', btn: 'Ouvrir Kakeibō Pro' },
+      en: { title: 'Returning to Kakeibō Pro…', desc: 'If the app does not open automatically, tap the button below.', btn: 'Open Kakeibō Pro' },
+      de: { title: 'Zurück zu Kakeibō Pro…', desc: 'Wenn sich die App nicht automatisch öffnet, tippen Sie auf die Schaltfläche unten.', btn: 'Kakeibō Pro öffnen' },
+      es: { title: 'Volviendo a Kakeibō Pro…', desc: 'Si la aplicación no se abre automáticamente, pulsa el botón de abajo.', btn: 'Abrir Kakeibō Pro' },
+      pt: { title: 'A regressar ao Kakeibō Pro…', desc: 'Se a aplicação não abrir automaticamente, toque no botão abaixo.', btn: 'Abrir Kakeibō Pro' },
+      ar: { dir: 'rtl', title: 'جارٍ العودة إلى Kakeibō Pro…', desc: 'إذا لم يُفتح التطبيق تلقائياً، اضغط على الزر أدناه.', btn: 'فتح Kakeibō Pro' },
+      th: { title: 'กำลังกลับไปยัง Kakeibō Pro…', desc: 'หากแอปไม่เปิดโดยอัตโนมัติ โปรดแตะปุ่มด้านล่าง', btn: 'เปิด Kakeibō Pro' },
+      ja: { title: 'Kakeibō Pro に戻っています…', desc: 'アプリが自動で開かない場合は、下のボタンをタップしてください。', btn: 'Kakeibō Pro を開く' },
+      zh: { title: '正在返回 Kakeibō Pro…', desc: '如果应用未自动打开，请点击下方按钮。', btn: '打开 Kakeibō Pro' }
+    };
+    const lang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+    const t = I18N[lang] || I18N.en;
+    document.documentElement.lang = I18N[lang] ? lang : 'en';
+    if (t.dir) document.documentElement.dir = t.dir;
+    document.getElementById('tTitle').textContent = t.title;
+    document.getElementById('tDesc').textContent = t.desc;
+    const btn = document.getElementById('openAppBtn');
+    btn.textContent = t.btn;
     const target = 'kakeibopro://oauth-callback' + (window.location.search || '') + (window.location.hash || '');
-    document.getElementById('openAppBtn').href = target;
+    btn.href = target;
     window.location.replace(target);
   </script>
 </body>
