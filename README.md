@@ -9,9 +9,9 @@ Ce dépôt héberge uniquement les pages publiques d'information, de confidentia
 ## Liens utiles
 
 - **Application Google Play :** [Kakeibō Pro sur Google Play](https://play.google.com/store/apps/details?id=com.horizonmanagement.kakeibo)
-- **Politique de confidentialité :** [confidentialite.html](https://TON-PSEUDO.github.io/TON-DEPOT/confidentialite.html)
-- **Mentions légales :** [mentions-legales.html](https://TON-PSEUDO.github.io/TON-DEPOT/mentions-legales.html)
-- **Contact & Support :** [contact.html](https://TON-PSEUDO.github.io/TON-DEPOT/contact.html)
+- **Politique de confidentialité :** [confidentialite.html](https://roseline-hm.github.io/kakeibo-Pro/confidentialite.html)
+- **Mentions légales :** [mentions-legales.html](https://roseline-hm.github.io/kakeibo-Pro/mentions-legales.html)
+- **Contact & Support :** [contact.html](https://roseline-hm.github.io/kakeibo-Pro/contact.html)
 
 ---
 
