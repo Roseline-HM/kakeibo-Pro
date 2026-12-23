@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+    <title>Mentions légales — Kakeibō</title>
+    <meta name="theme-color" content="#254EDB">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F5F0;
+            --card: #FFFFFF;
+            --text: #1F2933;
+            --muted: #52606D;
+            --border: #E5E0D8;
+            --accent: #254EDB;
+            --accent-soft: rgba(37, 78, 219, 0.09);
+            --matcha: #3D7A5E;
+        }
+        html.dark {
+            --bg: #0F172A;
+            --card: #1E293B;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --border: #334155;
+            --accent: #60A5FA;
+            --accent-soft: rgba(96, 165, 250, 0.14);
+            --matcha: #34D399;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 16px 56px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #254EDB;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(37, 78, 219, 0.24);
+        }
+        .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; }
+        .brand-sub { font-size: 12px; color: var(--muted); }
+        .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn, .lang-select {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .lang-select {
+            padding: 8px 12px;
+            outline: none;
+        }
+        .btn:hover, .lang-select:hover, .lang-select:focus { border-color: var(--accent); color: var(--accent); }
+        .btn:active { transform: scale(0.98); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            margin: 0 0 24px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        section {
+            padding-top: 18px;
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+        h2 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        p, li {
+            margin: 0 0 8px;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        strong { color: var(--text); }
+        a.inline-link {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        a.inline-link:hover { text-decoration: underline; }
+        .footer-nav {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-nav a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <a href="index.html" id="backHomeBrand" class="brand">
+                <span class="logo-badge" aria-hidden="true">家</span>
+                <span>
+                    <span class="brand-title" style="display:block;">Kakeibō</span>
+                    <span class="brand-sub" data-i18n="brandSub">Finance consciente</span>
+                </span>
+            </a>
+            <div class="actions">
+                <select id="pageLangSelect" class="lang-select" aria-label="Language">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="pt">Português</option>
+                    <option value="ar">العربية</option>
+                    <option value="th">ไทย</option>
+                    <option value="ja">日本語</option>
+                    <option value="zh">中文</option>
+                </select>
+                <button type="button" id="themeToggleBtn" class="btn" aria-label="Theme">Thème</button>
+                <a href="index.html" id="returnAppBtn" class="btn" data-i18n="returnApp">← Retour à l'application</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <span class="eyebrow" data-i18n="eyebrow">Informations légales</span>
+            <h1 data-i18n="heading">Mentions légales</h1>
+            <p class="subtitle" data-i18n="subtitle">Dernière mise à jour : 2026 • Application Kakeibō Pro</p>
+
+            <section>
+                <h2 data-i18n="s1Title">1. Éditeur de l'application</h2>
+                <p><strong data-i18n="s1PubLbl">Éditeur :</strong> <span data-i18n="s1PubVal">Roseline Escaravage — Entrepreneur Individuel (EI), exerçant sous le nom commercial Horizon Management.</span></p>
+                <p><strong data-i18n="s1SiretLbl">SIRET :</strong> <span dir="ltr">827 477 423 00020</span></p>
+                <p><strong data-i18n="s1AddrLbl">Adresse :</strong> <span data-i18n="s1AddrVal">3 avenue des Capucines, 94290 Villeneuve-le-Roi, France</span></p>
+                <p><strong data-i18n="s1DirLbl">Directrice de la publication :</strong> <span>Roseline Escaravage</span></p>
+                <p><strong data-i18n="s1MailLbl">Contact électronique :</strong> <a class="inline-link" href="mailto:horizon.mngt@gmail.com" dir="ltr">horizon.mngt@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2 data-i18n="s2Title">2. Distribution et hébergement</h2>
+                <p data-i18n="s2Body">L'application Kakeibō Pro fonctionne localement sur l'appareil de l'utilisateur et est distribuée via Google Play. Seules les pages publiques légales et de confidentialité ainsi que les ressources visuelles associées (telles que les bannières d'e-mails) sont hébergées sur GitHub / GitHub Pages, service fourni par GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+            </section>
+
+            <section>
+                <h2 data-i18n="s3Title">3. Propriété intellectuelle</h2>
+                <p data-i18n="s3P1">L'ensemble des éléments composant l'interface de l'application Kakeibō (code source, textes, structure, ergonomie, éléments graphiques et traductions) est protégé par les lois applicables relatives à la propriété intellectuelle et demeure la propriété d'Horizon Management, sauf mention contraire ou bibliothèques open source tierces utilisées selon leurs licences respectives.</p>
+                <p data-i18n="s3P2">Toute reproduction, représentation, modification ou diffusion non autorisée, totale ou partielle, est interdite sans accord écrit préalable.</p>
+            </section>
+
+            <section>
+                <h2 data-i18n="s4Title">4. Nature de l'outil et limitation de responsabilité</h2>
+                <p data-i18n="s4P1">Kakeibō est un outil personnel de suivi budgétaire et de gestion de dépenses inspiré de la méthode japonaise traditionnelle Kakeibō (家計簿, popularisée par Hani Motoko en 1904).</p>
+                <p data-i18n="s4P2">L'application fournit des calculs, simulations et indicateurs à titre purement informatif et personnel. Elle ne constitue en aucun cas un service de conseil en investissement, de conseil financier réglementé, de conseil fiscal, comptable ou bancaire. L'utilisateur reste seul responsable de l'exactitude de ses saisies, de ses sauvegardes et de ses décisions financières.</p>
+            </section>
+        </main>
+
+        <nav class="footer-nav" aria-label="Legal and contact links">
+            <a href="mentions-legales.html" data-cross-page="mentions-legales.html" data-i18n="navLegal">Mentions légales</a>
+            <span>•</span>
+            <a href="confidentialite.html" data-cross-page="confidentialite.html" data-i18n="navPrivacy">Confidentialité</a>
+            <span>•</span>
+            <a href="contact.html" data-cross-page="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            const THEME_KEY = 'kakeibo_theme_2026';
+            const LANG_KEY = 'kakeibo_lang_2026';
+            const I18N = {
+                fr: {
+                    dir: 'ltr',
+                    pageTitle: 'Mentions légales — Kakeibō',
+                    brandSub: 'Finance consciente',
+                    themeLight: '☀ Clair',
+                    themeDark: '☾ Sombre',
+                    returnApp: '← Retour à l\'application',
+                    eyebrow: 'Informations légales',
+                    heading: 'Mentions légales',
+                    subtitle: 'Dernière mise à jour : 2026 • Application Kakeibō Pro',
+                    s1Title: '1. Éditeur de l\'application',
+                    s1PubLbl: 'Éditeur :',
+                    s1PubVal: 'Roseline Escaravage — Entrepreneur Individuel (EI), exerçant sous le nom commercial Horizon Management.',
+                    s1SiretLbl: 'SIRET :',
+                    s1AddrLbl: 'Adresse :',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: 'Directrice de la publication :',
+                    s1MailLbl: 'Contact électronique :',
+                    s2Title: '2. Distribution et hébergement',
+                    s2Body: 'L\'application Kakeibō Pro fonctionne localement sur l\'appareil de l\'utilisateur et est distribuée via Google Play. Seules les pages publiques légales et de confidentialité ainsi que les ressources visuelles associées (telles que les bannières d\'e-mails) sont hébergées sur GitHub / GitHub Pages, service fourni par GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).',
+                    s3Title: '3. Propriété intellectuelle',
+                    s3P1: 'L\'ensemble des éléments composant l\'interface de l\'application Kakeibō (code source, textes, structure, ergonomie, éléments graphiques et traductions) est protégé par les lois applicables relatives à la propriété intellectuelle et demeure la propriété d\'Horizon Management, sauf mention contraire ou bibliothèques open source tierces utilisées selon leurs licences respectives.',
+                    s3P2: 'Toute reproduction, représentation, modification ou diffusion non autorisée, totale ou partielle, est interdite sans accord écrit préalable.',
+                    s4Title: '4. Nature de l\'outil et limitation de responsabilité',
+                    s4P1: 'Kakeibō est un outil personnel de suivi budgétaire et de gestion de dépenses inspiré de la méthode japonaise traditionnelle Kakeibō (家計簿, popularisée par Hani Motoko en 1904).',
+                    s4P2: 'L\'application fournit des calculs, simulations et indicateurs à titre purement informatif et personnel. Elle ne constitue en aucun cas un service de conseil en investissement, de conseil financier réglementé, de conseil fiscal, comptable ou bancaire. L\'utilisateur reste seul responsable de l\'exactitude de ses saisies, de ses sauvegardes et de ses décisions financières.',
+                    navLegal: 'Mentions légales',
+                    navPrivacy: 'Confidentialité',
+                    navContact: 'Contact'
+                },
+                en: {
+                    dir: 'ltr',
+                    pageTitle: 'Legal Notice — Kakeibō',
+                    brandSub: 'Mindful finance',
+                    themeLight: '☀ Light',
+                    themeDark: '☾ Dark',
+                    returnApp: '← Back to app',
+                    eyebrow: 'Legal Information',
+                    heading: 'Legal Notice',
+                    subtitle: 'Last updated: 2026 • Kakeibō Pro Application',
+                    s1Title: '1. Publisher',
+                    s1PubLbl: 'Publisher:',
+                    s1PubVal: 'Roseline Escaravage — Sole Proprietor (Entrepreneur Individuel, EI), trading under the business name Horizon Management.',
+                    s1SiretLbl: 'SIRET:',
+                    s1AddrLbl: 'Address:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: 'Publication Director:',
+                    s1MailLbl: 'Email contact:',
+                    s2Title: '2. Distribution & Hosting',
+                    s2Body: 'The Kakeibō Pro application runs locally on the user\'s device and is distributed via Google Play. Only the public legal/privacy pages and associated visual resources (such as email banners) are hosted on GitHub / GitHub Pages, provided by GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, United States).',
+                    s3Title: '3. Intellectual Property',
+                    s3P1: 'All elements composing the Kakeibō interface (source code, texts, layout, design, graphics and translations) are protected by applicable intellectual property laws and remain the property of Horizon Management, unless otherwise stated or covered by third-party open-source licenses.',
+                    s3P2: 'Any unauthorized reproduction, representation, modification or distribution, in whole or in part, is prohibited without prior written consent.',
+                    s4Title: '4. Nature of the Tool & Limitation of Liability',
+                    s4P1: 'Kakeibō is a personal budgeting and expense tracking tool inspired by the traditional Japanese Kakeibō method (家計簿, popularized by Hani Motoko in 1904).',
+                    s4P2: 'The application provides calculations, simulations and indicators strictly for personal informational purposes. It does not constitute regulated financial advice, investment advice, tax, accounting or banking advice. Users remain solely responsible for the accuracy of their entries, backups and financial decisions.',
+                    navLegal: 'Legal Notice',
+                    navPrivacy: 'Privacy Policy',
+                    navContact: 'Contact'
+                },
+                de: {
+                    dir: 'ltr',
+                    pageTitle: 'Impressum — Kakeibō',
+                    brandSub: 'Bewusste Finanzen',
+                    themeLight: '☀ Hell',
+                    themeDark: '☾ Dunkel',
+                    returnApp: '← Zurück zur App',
+                    eyebrow: 'Rechtliche Hinweise',
+                    heading: 'Impressum',
+                    subtitle: 'Zuletzt aktualisiert: 2026 • Kakeibō Pro Anwendung',
+                    s1Title: '1. Herausgeber',
+                    s1PubLbl: 'Herausgeber:',
+                    s1PubVal: 'Roseline Escaravage — Einzelunternehmerin (Entrepreneur Individuel, EI), tätig unter dem Handelsnamen Horizon Management.',
+                    s1SiretLbl: 'SIRET:',
+                    s1AddrLbl: 'Adresse:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, Frankreich',
+                    s1DirLbl: 'Verantwortlich für den Inhalt:',
+                    s1MailLbl: 'E-Mail-Kontakt:',
+                    s2Title: '2. Vertrieb & Hosting',
+                    s2Body: 'Die Anwendung Kakeibō Pro läuft lokal auf dem Gerät des Nutzers und wird über Google Play vertrieben. Lediglich die öffentlichen Rechts- und Datenschutzseiten sowie zugehörige visuelle Ressourcen (wie E-Mail-Banner) werden über GitHub / GitHub Pages gehostet, bereitgestellt von GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA).',
+                    s3Title: '3. Geistiges Eigentum',
+                    s3P1: 'Alle Bestandteile der Kakeibō-Oberfläche (Quellcode, Texte, Struktur, Gestaltung, Grafiken und Übersetzungen) unterliegen dem geltenden Urheber- und Markenrecht und bleiben Eigentum von Horizon Management, sofern nicht anders angegeben oder unter Open-Source-Lizenzen Dritter stehend.',
+                    s3P2: 'Jede unbefugte vollständige oder teilweise Vervielfältigung, Bearbeitung oder Verbreitung ohne vorherige schriftliche Zustimmung ist untersagt.',
+                    s4Title: '4. Art des Tools & Haftungsbeschränkung',
+                    s4P1: 'Kakeibō ist ein persönliches Budget- und Ausgabenbuch, inspiriert von der traditionellen japanischen Kakeibō-Methode (家計簿, bekannt gemacht durch Hani Motoko im Jahr 1904).',
+                    s4P2: 'Die Anwendung liefert Berechnungen, Simulationen und Kennzahlen ausschließlich zu persönlichen Informationszwecken. Sie stellt keine regulierte Finanz-, Anlage-, Steuer-, Buchhaltungs- oder Bankberatung dar. Die Verantwortung für Eingaben, Sicherungen und finanzielle Entscheidungen liegt allein beim Nutzer.',
+                    navLegal: 'Impressum',
+                    navPrivacy: 'Datenschutz',
+                    navContact: 'Kontakt'
+                },
+                es: {
+                    dir: 'ltr',
+                    pageTitle: 'Aviso legal — Kakeibō',
+                    brandSub: 'Finanzas conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Oscuro',
+                    returnApp: '← Volver a la aplicación',
+                    eyebrow: 'Información legal',
+                    heading: 'Aviso legal',
+                    subtitle: 'Última actualización: 2026 • Aplicación Kakeibō Pro',
+                    s1Title: '1. Editor de la aplicación',
+                    s1PubLbl: 'Editor:',
+                    s1PubVal: 'Roseline Escaravage — Empresaria Individual (Entrepreneur Individuel, EI), que opera bajo el nombre comercial Horizon Management.',
+                    s1SiretLbl: 'SIRET:',
+                    s1AddrLbl: 'Dirección:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, Francia',
+                    s1DirLbl: 'Directora de publicación:',
+                    s1MailLbl: 'Correo electrónico:',
+                    s2Title: '2. Distribución y alojamiento',
+                    s2Body: 'La aplicación Kakeibō Pro se ejecuta localmente en el dispositivo del usuario y se distribuye a través de Google Play. Únicamente las páginas públicas legales y de privacidad, así como los recursos visuales asociados (como los banners de correo electrónico), están alojados en GitHub / GitHub Pages, un servicio proporcionado por GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, Estados Unidos).',
+                    s3Title: '3. Propiedad intelectual',
+                    s3P1: 'Todos los elementos que componen la interfaz de Kakeibō (código fuente, textos, estructura, diseño, gráficos y traducciones) están protegidos por la legislación vigente de propiedad intelectual y pertenecen a Horizon Management, salvo mención contraria o bibliotecas de código abierto de terceros bajo sus respectivas licencias.',
+                    s3P2: 'Queda prohibida cualquier reproducción, representación, modificación o difusión total o parcial sin autorización previa por escrito.',
+                    s4Title: '4. Naturaleza de la herramienta y limitación de responsabilidad',
+                    s4P1: 'Kakeibō es una herramienta personal de seguimiento presupuestario y gestión de gastos inspirada en el método tradicional japonés Kakeibō (家計簿, popularizado por Hani Motoko en 1904).',
+                    s4P2: 'La aplicación ofrece cálculos, simulaciones e indicadores únicamente con fines informativos y personales. En ningún caso constituye asesoramiento financiero regulado, de inversión, fiscal, contable o bancario. El usuario es el único responsable de sus datos, copias de seguridad y decisiones financieras.',
+                    navLegal: 'Aviso legal',
+                    navPrivacy: 'Privacidad',
+                    navContact: 'Contacto'
+                },
+                pt: {
+                    dir: 'ltr',
+                    pageTitle: 'Menções legais — Kakeibō',
+                    brandSub: 'Finanças conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Escuro',
+                    returnApp: '← Voltar à aplicação',
+                    eyebrow: 'Informações legais',
+                    heading: 'Menções legais',
+                    subtitle: 'Última atualização: 2026 • Aplicação Kakeibō Pro',
+                    s1Title: '1. Editor da aplicação',
+                    s1PubLbl: 'Editor:',
+                    s1PubVal: 'Roseline Escaravage — Empresária em Nome Individual (Entrepreneur Individuel, EI), sob o nome comercial Horizon Management.',
+                    s1SiretLbl: 'SIRET:',
+                    s1AddrLbl: 'Morada:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, França',
+                    s1DirLbl: 'Diretora de publicação:',
+                    s1MailLbl: 'Contacto eletrónico:',
+                    s2Title: '2. Distribuição e alojamento',
+                    s2Body: 'A aplicação Kakeibō Pro é executada localmente no dispositivo do utilizador e distribuída através do Google Play. Apenas as páginas públicas legais e de privacidade, bem como os recursos visuais associados (como os banners de e-mail), estão alojados no GitHub / GitHub Pages, serviço prestado pela GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, Estados Unidos).',
+                    s3Title: '3. Propriedade intelectual',
+                    s3P1: 'Todos os elementos da interface Kakeibō (código-fonte, textos, estrutura, ergonomia, gráficos e traduções) estão protegidos pelas leis de propriedade intelectual e permanecem propriedade da Horizon Management, salvo indicação em contrário ou bibliotecas open source de terceiros sob as respetivas licenças.',
+                    s3P2: 'É proibida qualquer reprodução, representação, modificação ou distribuição não autorizada, total ou parcial, sem consentimento prévio por escrito.',
+                    s4Title: '4. Natureza da ferramenta e limitação de responsabilidade',
+                    s4P1: 'Kakeibō é uma ferramenta pessoal de acompanhamento orçamental e gestão de despesas inspirada no método tradicional japonês Kakeibō (家計簿, popularizado por Hani Motoko em 1904).',
+                    s4P2: 'A aplicação apresenta cálculos, simulações e indicadores apenas para fins informativos e pessoais. Não constitui aconselhamento financeiro regulamentado, de investimento, fiscal, contabilístico ou bancário. O utilizador é o único responsável pelos seus registos, cópias de segurança e decisões financeiras.',
+                    navLegal: 'Menções legais',
+                    navPrivacy: 'Privacidade',
+                    navContact: 'Contacto'
+                },
+                ar: {
+                    dir: 'rtl',
+                    pageTitle: 'الإشعار القانوني — Kakeibō',
+                    brandSub: 'إدارة مالية واعية',
+                    themeLight: '☀ فاتح',
+                    themeDark: '☾ داكن',
+                    returnApp: 'العودة إلى التطبيق →',
+                    eyebrow: 'معلومات قانونية',
+                    heading: 'الإشعار القانوني',
+                    subtitle: 'آخر تحديث: 2026 • تطبيق Kakeibō Pro',
+                    s1Title: '1. ناشر التطبيق',
+                    s1PubLbl: 'الناشر:',
+                    s1PubVal: 'Roseline Escaravage — مؤسسة فردية (Entrepreneur Individuel, EI) تعمل تحت الاسم التجاري Horizon Management.',
+                    s1SiretLbl: 'رقم SIRET:',
+                    s1AddrLbl: 'العنوان:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: 'مديرة النشر:',
+                    s1MailLbl: 'البريد الإلكتروني:',
+                    s2Title: '2. التوزيع والاستضافة',
+                    s2Body: 'يعمل تطبيق Kakeibō Pro محلياً على جهاز المستخدم ويُوزَّع عبر Google Play. وتقتصر الاستضافة على صفحات المعلومات القانونية والخصوصية العامة والموارد المرئية المرتبطة بها (مثل لافتات البريد الإلكتروني) عبر GitHub / GitHub Pages المقدمة من شركة GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107، الولايات المتحدة).',
+                    s3Title: '3. الملكية الفكرية',
+                    s3P1: 'جميع عناصر واجهة تطبيق Kakeibō (الشيفرة المصدرية، النصوص، البنية، التصميم، الرسوم والترجمات) محمية بموجب قوانين الملكية الفكرية وتظل ملكاً لـ Horizon Management، باستثناء المكتبات مفتوحة المصدر التابعة لجهات خارجية الخاضعة لتراخيصها الخاصة.',
+                    s3P2: 'يُحظر أي نسخ أو تعديل أو نشر غير مصرح به كلياً أو جزئياً دون موافقة خطية مسبقة.',
+                    s4Title: '4. طبيعة الأداة وحدود المسؤولية',
+                    s4P1: 'Kakeibō أداة شخصية لمتابعة الميزانية وإدارة المصروفات مستوحاة من منهج Kakeibō الياباني التقليدي (家計簿 الذي نشرته هاني موتوكو عام 1904).',
+                    s4P2: 'يوفر التطبيق حسابات ومؤشرات لأغراض معلوماتية وشخصية فقط، ولا يُعد بأي حال استشارة مالية أو استثمارية أو ضريبية أو محاسبية أو مصرفية منظمة. يتحمل المستخدم وحده مسؤولية دقة مدخلاته ونسخه الاحتياطية وقراراته المالية.',
+                    navLegal: 'الإشعار القانوني',
+                    navPrivacy: 'الخصوصية',
+                    navContact: 'اتصل بنا'
+                },
+                th: {
+                    dir: 'ltr',
+                    pageTitle: 'ข้อมูลทางกฎหมาย — Kakeibō',
+                    brandSub: 'การเงินอย่างมีสติ',
+                    themeLight: '☀ สว่าง',
+                    themeDark: '☾ มืด',
+                    returnApp: '← กลับไปยังแอป',
+                    eyebrow: 'ข้อมูลทางกฎหมาย',
+                    heading: 'ข้อมูลทางกฎหมาย',
+                    subtitle: 'อัปเดตล่าสุด: 2026 • แอปพลิเคชัน Kakeibō Pro',
+                    s1Title: '1. ผู้เผยแพร่แอปพลิเคชัน',
+                    s1PubLbl: 'ผู้เผยแพร่:',
+                    s1PubVal: 'Roseline Escaravage — ผู้ประกอบการบุคคลธรรมดา (Entrepreneur Individuel, EI) ดำเนินธุรกิจภายใต้ชื่อ Horizon Management',
+                    s1SiretLbl: 'SIRET:',
+                    s1AddrLbl: 'ที่อยู่:',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: 'ผู้อำนวยการฝ่ายเผยแพร่:',
+                    s1MailLbl: 'อีเมลติดต่อ:',
+                    s2Title: '2. การเผยแพร่และการโฮสต์',
+                    s2Body: 'แอปพลิเคชัน Kakeibō Pro ทำงานภายในอุปกรณ์ของผู้ใช้และเผยแพร่ผ่าน Google Play โดยโฮสต์เฉพาะหน้าข้อมูลทางกฎหมาย/ความเป็นส่วนตัวสาธารณะ และทรัพยากรภาพที่เกี่ยวข้อง (เช่น แบนเนอร์อีเมล) บน GitHub / GitHub Pages ซึ่งเป็นบริการของ GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, สหรัฐอเมริกา)',
+                    s3Title: '3. ทรัพย์สินทางปัญญา',
+                    s3P1: 'องค์ประกอบทั้งหมดของอินเทอร์เฟซ Kakeibō (ซอร์สโค้ด ข้อความ โครงสร้าง การออกแบบ กราฟิก และคำแปล) ได้รับความคุ้มครองตามกฎหมายทรัพย์สินทางปัญญา และเป็นทรัพย์สินของ Horizon Management ยกเว้นไลบรารีโอเพนซอร์สของบุคคลที่สามที่อยู่ภายใต้ใบอนุญาตของตนเอง',
+                    s3P2: 'ห้ามทำซ้ำ ดัดแปลง หรือเผยแพร่ทั้งหมดหรือบางส่วนโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรล่วงหน้า',
+                    s4Title: '4. ลักษณะของเครื่องมือและข้อจำกัดความรับผิดชอบ',
+                    s4P1: 'Kakeibō เป็นเครื่องมือส่วนบุคคลสำหรับติดตามงบประมาณและจัดการรายจ่าย โดยได้รับแรงบันดาลใจจากวิธี Kakeibō ดั้งเดิมของญี่ปุ่น (家計簿 โดย ฮานิ โมโตโกะ ค.ศ. 1904)',
+                    s4P2: 'การคำนวณและการจำลองทั้งหมดมีไว้เพื่อข้อมูลส่วนบุคคลเท่านั้น ไม่ใช่คำแนะนำทางการเงิน การลงทุน ภาษี บัญชี หรือการธนาคารภายใต้การกำกับดูแล ผู้ใช้งานเป็นผู้รับผิดชอบต่อความถูกต้องของข้อมูล การสำรองข้อมูล และการตัดสินใจทางการเงินแต่เพียงผู้เดียว',
+                    navLegal: 'ข้อมูลทางกฎหมาย',
+                    navPrivacy: 'ความเป็นส่วนตัว',
+                    navContact: 'ติดต่อ'
+                },
+                ja: {
+                    dir: 'ltr',
+                    pageTitle: '法的表記 — Kakeibō',
+                    brandSub: 'マインドフルな家計管理',
+                    themeLight: '☀ ライト',
+                    themeDark: '☾ ダーク',
+                    returnApp: '← アプリに戻る',
+                    eyebrow: '法的情報',
+                    heading: '法的表記',
+                    subtitle: '最終更新: 2026 • Kakeibō Pro アプリケーション',
+                    s1Title: '1. 運営・発行者',
+                    s1PubLbl: '発行者：',
+                    s1PubVal: 'Roseline Escaravage — 個人事業主（Entrepreneur Individuel, EI）、商号：Horizon Management',
+                    s1SiretLbl: 'SIRET：',
+                    s1AddrLbl: '所在地：',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: '公開責任者：',
+                    s1MailLbl: '連絡先メール：',
+                    s2Title: '2. 配布およびホスティング',
+                    s2Body: 'Kakeibō Pro アプリはユーザーの端末上でローカル実行され、Google Play を通じて配布されます。公開用の法的表記・プライバシーページおよび関連する視覚リソース（メールバナーなど）のみが、GitHub, Inc.（88 Colin P Kelly Jr St, San Francisco, CA 94107, USA）の提供する GitHub / GitHub Pages 上でホスティングされています。',
+                    s3Title: '3. 知的財産権',
+                    s3P1: 'Kakeibō のインターフェースを構成するすべての要素（ソースコード、テキスト、構造、デザイン、グラフィック、翻訳）は適用される知的財産法により保護されており、サードパーティのオープンソースライブラリを除き Horizon Management に帰属します。',
+                    s3P2: '事前の書面による許可なく、全部または一部を無断で複製・改変・配布することは禁じられています。',
+                    s4Title: '4. ツールの性質および免責事項',
+                    s4P1: 'Kakeibō は、1904年に羽仁もと子が広めた日本の伝統的な家計簿メソッド（家計簿）に着想を得た個人向けの予算・支出管理ツールです。',
+                    s4P2: '本アプリが提供する計算・シミュレーション・指標は個人的な参考情報のみを目的としており、規制対象の金融助言、投資助言、税務・会計・銀行助言には該当しません。入力内容・バックアップ・財務上の判断については利用者ご自身の責任となります。',
+                    navLegal: '法的表記',
+                    navPrivacy: 'プライバシー',
+                    navContact: 'お問い合わせ'
+                },
+                zh: {
+                    dir: 'ltr',
+                    pageTitle: '法律声明 — Kakeibō',
+                    brandSub: '正念财务管理',
+                    themeLight: '☀ 浅色',
+                    themeDark: '☾ 深色',
+                    returnApp: '← 返回应用',
+                    eyebrow: '法律信息',
+                    heading: '法律声明',
+                    subtitle: '最后更新：2026 • Kakeibō Pro 应用',
+                    s1Title: '1. 应用发布方',
+                    s1PubLbl: '发布方：',
+                    s1PubVal: 'Roseline Escaravage — 个人独资企业主（Entrepreneur Individuel, EI），商号：Horizon Management。',
+                    s1SiretLbl: 'SIRET 编号：',
+                    s1AddrLbl: '地址：',
+                    s1AddrVal: '3 avenue des Capucines, 94290 Villeneuve-le-Roi, France',
+                    s1DirLbl: '出版负责人：',
+                    s1MailLbl: '电子邮箱：',
+                    s2Title: '2. 分发与托管',
+                    s2Body: 'Kakeibō Pro 应用在用户设备本地运行，并通过 Google Play 分发。仅公开的法律声明、隐私政策页面及相关视觉资源（例如邮件横幅）托管于 GitHub, Inc.（88 Colin P Kelly Jr St, San Francisco, CA 94107, 美国）提供的 GitHub / GitHub Pages 服务。',
+                    s3Title: '3. 知识产权',
+                    s3P1: '构成 Kakeibō 界面的所有元素（源代码、文案、结构、设计、图形与翻译）均受适用知识产权法保护，除另有说明或遵循各自许可的第三方开源库外，均归 Horizon Management 所有。',
+                    s3P2: '未经事先书面许可，禁止任何形式的全部或部分复制、修改或传播。',
+                    s4Title: '4. 工具性质与免责声明',
+                    s4P1: 'Kakeibō 是一款个人预算与支出追踪工具，灵感源自日本传统记账法 Kakeibō（家計簿，1904 年由羽仁素子推广）。',
+                    s4P2: '本应用提供的计算、模拟与指标仅供个人参考，不构成任何受监管的金融、投资、税务、会计或银行建议。用户对其录入数据的准确性、备份及财务决策自行承担全部责任。',
+                    navLegal: '法律声明',
+                    navPrivacy: '隐私政策',
+                    navContact: '联系我们'
+                }
+            };
+
+            function resolveLang() {
+                try {
+                    const urlLang = new URLSearchParams(window.location.search).get('lang');
+                    if (urlLang && I18N[urlLang]) return urlLang;
+                } catch {}
+                try {
+                    const saved = localStorage.getItem(LANG_KEY);
+                    if (saved && I18N[saved]) return saved;
+                } catch {}
+                return 'fr';
+            }
+
+            let activeLang = resolveLang();
+
+            function applyTheme() {
+                const saved = localStorage.getItem(THEME_KEY);
+                const isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', isDark);
+                const dict = I18N[activeLang] || I18N.fr;
+                const btn = document.getElementById('themeToggleBtn');
+                if (btn) btn.textContent = isDark ? dict.themeLight : dict.themeDark;
+            }
+
+            function applyLang(lang) {
+                activeLang = I18N[lang] ? lang : 'fr';
+                const dict = I18N[activeLang];
+                document.documentElement.lang = activeLang;
+                document.documentElement.dir = dict.dir || 'ltr';
+                document.title = dict.pageTitle;
+                const sel = document.getElementById('pageLangSelect');
+                if (sel) sel.value = activeLang;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (key && dict[key] !== undefined) el.textContent = dict[key];
+                });
+                document.querySelectorAll('[data-cross-page]').forEach(function (link) {
+                    const base = link.getAttribute('data-cross-page');
+                    if (base) link.setAttribute('href', base + '?lang=' + encodeURIComponent(activeLang));
+                });
+                applyTheme();
+            }
+
+            applyLang(activeLang);
+
+            document.getElementById('pageLangSelect')?.addEventListener('change', function (e) {
+                const next = e.target.value;
+                if (!I18N[next]) return;
+                try { localStorage.setItem(LANG_KEY, next); } catch {}
+                try {
+                    const u = new URL(window.location.href);
+                    u.searchParams.set('lang', next);
+                    window.history.replaceState({}, '', u.toString());
+                } catch {}
+                applyLang(next);
+            });
+            document.getElementById('themeToggleBtn')?.addEventListener('click', function () {
+                const nextDark = !document.documentElement.classList.contains('dark');
+                localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+                applyTheme();
+            });
+            document.getElementById('returnAppBtn')?.addEventListener('click', function (e) {
+                if (window.opener && !window.opener.closed) {
+                    e.preventDefault();
+                    window.close();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

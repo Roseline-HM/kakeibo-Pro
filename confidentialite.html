@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+    <title>Politique de confidentialité — Kakeibō</title>
+    <meta name="theme-color" content="#254EDB">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F5F0;
+            --card: #FFFFFF;
+            --text: #1F2933;
+            --muted: #52606D;
+            --border: #E5E0D8;
+            --accent: #254EDB;
+            --accent-soft: rgba(37, 78, 219, 0.09);
+            --matcha: #3D7A5E;
+            --matcha-soft: rgba(61, 122, 94, 0.12);
+        }
+        html.dark {
+            --bg: #0F172A;
+            --card: #1E293B;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --border: #334155;
+            --accent: #60A5FA;
+            --accent-soft: rgba(96, 165, 250, 0.14);
+            --matcha: #34D399;
+            --matcha-soft: rgba(52, 211, 153, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 16px 56px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #254EDB;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(37, 78, 219, 0.24);
+        }
+        .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; }
+        .brand-sub { font-size: 12px; color: var(--muted); }
+        .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn, .lang-select {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .lang-select {
+            padding: 8px 12px;
+            outline: none;
+        }
+        .btn:hover, .lang-select:hover, .lang-select:focus { border-color: var(--accent); color: var(--accent); }
+        .btn:active { transform: scale(0.98); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--matcha);
+            background: var(--matcha-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .highlight-box {
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: var(--matcha-soft);
+            border: 1px solid rgba(61, 122, 94, 0.25);
+            margin-bottom: 20px;
+            font-size: 13.5px;
+        }
+        section {
+            padding-top: 18px;
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+        h2 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        p, li {
+            margin: 0 0 8px;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        ul {
+            margin: 6px 0 10px;
+            padding-inline-start: 20px;
+        }
+        strong { color: var(--text); }
+        code {
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        a.inline-link {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        a.inline-link:hover { text-decoration: underline; }
+        .footer-nav {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-nav a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <a href="index.html" id="backHomeBrand" class="brand">
+                <span class="logo-badge" aria-hidden="true">家</span>
+                <span>
+                    <span class="brand-title" style="display:block;">Kakeibō</span>
+                    <span class="brand-sub" data-i18n="brandSub">Finance consciente</span>
+                </span>
+            </a>
+            <div class="actions">
+                <select id="pageLangSelect" class="lang-select" aria-label="Language">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="pt">Português</option>
+                    <option value="ar">العربية</option>
+                    <option value="th">ไทย</option>
+                    <option value="ja">日本語</option>
+                    <option value="zh">中文</option>
+                </select>
+                <button type="button" id="themeToggleBtn" class="btn" aria-label="Theme">Thème</button>
+                <a href="index.html" id="returnAppBtn" class="btn" data-i18n="returnApp">← Retour à l'application</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <span class="eyebrow" data-i18n="eyebrow">Protection des données</span>
+            <h1 data-i18n="heading">Politique de confidentialité</h1>
+            <p class="subtitle" data-i18n="subtitle">Dernière mise à jour : 2026 • Architecture Local-First &amp; RGPD</p>
+
+            <div class="highlight-box">
+                <strong data-i18n="hlTitle">Principe fondamental (Local-First) :</strong>
+                <span data-i18n="hlBody">aucune donnée budgétaire, dépense, épargne, prêt ou information personnelle saisie dans Kakeibō n'est collectée, transmise ou stockée sur un serveur d'Horizon Management.</span>
+            </div>
+
+            <section>
+                <h2 data-i18n="s1Title">1. Responsable du traitement</h2>
+                <p><strong data-i18n="s1CtrlName">Roseline Escaravage — Horizon Management (EI)</strong></p>
+                <p><span data-i18n="s1ContactLbl">Contact :</span> <a class="inline-link" href="mailto:horizon.mngt@gmail.com" dir="ltr">horizon.mngt@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2 data-i18n="s2Title">2. Stockage local sur votre appareil</h2>
+                <p><span data-i18n="s2P1">Toutes vos données financières, préférences (langue, devise, thème, confirmations) et réglages de verrouillage (code PIN haché localement en SHA-256 avec sel) restent exclusivement dans le stockage local de votre navigateur</span> (<code dir="ltr">localStorage</code> / <code dir="ltr">sessionStorage</code>).</p>
+                <p data-i18n="s2ProfileLocal">Les informations facultatives de profil (prénom, nom, civilité, date de naissance, pays/adresse, avatar), l'état du parcours découverte, la Jauge de Sérénité, l'historique des achats réfléchis ainsi que les repères locaux d'usage anonymes (sans aucune donnée personnelle ni transmission réseau) restent eux aussi exclusivement sur votre appareil et sont effacés lors d'une réinitialisation.</p>
+                <p><strong data-i18n="s2BioTitle">Déverrouillage biométrique (WebAuthn) :</strong> <span data-i18n="s2BioBody">si vous activez l'empreinte digitale ou la reconnaissance faciale, l'authentification est entièrement gérée nativement par le système de votre appareil. Aucune donnée biométrique n'est jamais lue, collectée, stockée ni transmise par Kakeibō ou Horizon Management.</span></p>
+                <p data-i18n="s2P3">Aucun traceur publicitaire, cookie de suivi marketing ou outil de profilage tiers n'est intégré dans l'application.</p>
+            </section>
+
+            <section>
+                <h2 data-i18n="s3Title">3. Services tiers optionnels déclenchés uniquement par l'utilisateur</h2>
+                <p data-i18n="s3Intro">Si vous choisissez volontairement d'activer certaines fonctionnalités externes, les échanges se font directement entre votre appareil et le service sélectionné :</p>
+                <ul>
+                    <li><strong data-i18n="s3CloudTitle">Sauvegarde Cloud personnelle (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud) :</strong> <span data-i18n="s3CloudBody">l'authentification OAuth est initiée uniquement à votre demande. Pour Google Drive, l'accès est strictement limité au scope</span> <code dir="ltr">drive.file</code> <span data-i18n="s3CloudTail">(uniquement le fichier de sauvegarde créé par l'application). Les fichiers sont stockés sur votre propre espace Cloud.</span></li>
+                    <li><strong data-i18n="s3EmailTitle">Envoi d'e-mails à la demande (EmailJS) :</strong> <span data-i18n="s3EmailBody">si vous demandez un lien de réinitialisation de mot de passe depuis l'écran verrouillé (ou après blocage de sécurité), ou si vous soumettez volontairement le formulaire de contact, les informations saisies dans le formulaire sont transmises ponctuellement à EmailJS uniquement pour acheminer ce message.</span></li>
+                    <li><strong data-i18n="s3AddrTitle">Suggestions d'adresse (accueil) :</strong> <span data-i18n="s3AddrBody">lors de la saisie de votre adresse pendant l'assistant d'accueil, le texte tapé peut être envoyé ponctuellement aux services publics de géocodage (API Adresse française BAN, OpenStreetMap Nominatim ou Photon) uniquement pour proposer des adresses correspondantes. Aucune autre donnée personnelle ou financière n'est transmise.</span></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 data-i18n="s4Title">4. Vos droits (RGPD) et suppression des données</h2>
+                <p data-i18n="s4Intro">Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un contrôle complet sur vos informations :</p>
+                <ul>
+                    <li><strong data-i18n="s4PortTitle">Accès et portabilité :</strong> <span data-i18n="s4PortBody">exportez l'intégralité de vos données à tout moment au format .json ou .csv depuis Sauvegarde &amp; Données → Sauvegarde universelle.</span></li>
+                    <li><strong data-i18n="s4DelTitle">Effacement immédiat :</strong> <span data-i18n="s4DelBody">supprimez toutes vos données locales en un geste depuis Sauvegarde &amp; Données → Stockage local → Réinitialiser, ou en vidant les données du site dans les paramètres de votre navigateur.</span></li>
+                    <li><strong data-i18n="s4ContactTitle">Contact et réclamation :</strong> <span data-i18n="s4ContactBody">pour toute question relative à la confidentialité, écrivez à</span> <a class="inline-link" href="mailto:horizon.mngt@gmail.com" dir="ltr">horizon.mngt@gmail.com</a>.</li>
+                </ul>
+            </section>
+        </main>
+
+        <nav class="footer-nav" aria-label="Legal and contact links">
+            <a href="mentions-legales.html" data-cross-page="mentions-legales.html" data-i18n="navLegal">Mentions légales</a>
+            <span>•</span>
+            <a href="confidentialite.html" data-cross-page="confidentialite.html" data-i18n="navPrivacy">Confidentialité</a>
+            <span>•</span>
+            <a href="contact.html" data-cross-page="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            const THEME_KEY = 'kakeibo_theme_2026';
+            const LANG_KEY = 'kakeibo_lang_2026';
+            const I18N = {
+                fr: {
+                    dir: 'ltr',
+                    pageTitle: 'Politique de confidentialité — Kakeibō',
+                    brandSub: 'Finance consciente',
+                    themeLight: '☀ Clair',
+                    themeDark: '☾ Sombre',
+                    returnApp: '← Retour à l\'application',
+                    eyebrow: 'Protection des données',
+                    heading: 'Politique de confidentialité',
+                    subtitle: 'Dernière mise à jour : 2026 • Architecture Local-First & RGPD',
+                    hlTitle: 'Principe fondamental (Local-First) :',
+                    hlBody: 'aucune donnée budgétaire, dépense, épargne, prêt ou information personnelle saisie dans Kakeibō n\'est collectée, transmise ou stockée sur un serveur d\'Horizon Management.',
+                    s1Title: '1. Responsable du traitement',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (EI)',
+                    s1ContactLbl: 'Contact :',
+                    s2Title: '2. Stockage local sur votre appareil',
+                    s2P1: 'Toutes vos données financières, préférences (langue, devise, thème, confirmations) et réglages de verrouillage (code PIN haché localement en SHA-256 avec sel) restent exclusivement dans le stockage local de votre navigateur',
+                    s2ProfileLocal: 'Les informations facultatives de profil (prénom, nom, civilité, date de naissance, pays/adresse, avatar), l\'état du parcours découverte, la Jauge de Sérénité, l\'historique des achats réfléchis ainsi que les repères locaux d\'usage anonymes (sans aucune donnée personnelle ni transmission réseau) restent eux aussi exclusivement sur votre appareil et sont effacés lors d\'une réinitialisation.',
+                    s2BioTitle: 'Déverrouillage biométrique (WebAuthn) :',
+                    s2BioBody: 'si vous activez l\'empreinte digitale ou la reconnaissance faciale, l\'authentification est entièrement gérée nativement par le système de votre appareil. Aucune donnée biométrique n\'est jamais lue, collectée, stockée ni transmise par Kakeibō ou Horizon Management.',
+                    s2P3: 'Aucun traceur publicitaire, cookie de suivi marketing ou outil de profilage tiers n\'est intégré dans l\'application.',
+                    s3Title: '3. Services tiers optionnels déclenchés uniquement par l\'utilisateur',
+                    s3Intro: 'Si vous choisissez volontairement d\'activer certaines fonctionnalités externes, les échanges se font directement entre votre appareil et le service sélectionné :',
+                    s3CloudTitle: 'Sauvegarde Cloud personnelle (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud) :',
+                    s3CloudBody: 'l\'authentification OAuth est initiée uniquement à votre demande. Pour Google Drive, l\'accès est strictement limité au scope',
+                    s3CloudTail: '(uniquement le fichier de sauvegarde créé par l\'application). Les fichiers sont stockés sur votre propre espace Cloud.',
+                    s3EmailTitle: 'Envoi d\'e-mails à la demande (EmailJS) :',
+                    s3EmailBody: 'si vous demandez un lien de réinitialisation de mot de passe depuis l\'écran verrouillé (ou après blocage de sécurité), ou si vous soumettez volontairement le formulaire de contact, les informations saisies dans le formulaire sont transmises ponctuellement à EmailJS uniquement pour acheminer ce message.',
+                    s3AddrTitle: 'Suggestions d\'adresse (accueil) :',
+                    s3AddrBody: 'lors de la saisie de votre adresse pendant l\'assistant d\'accueil, le texte tapé peut être envoyé ponctuellement aux services publics de géocodage (API Adresse française BAN, OpenStreetMap Nominatim ou Photon) uniquement pour proposer des adresses correspondantes. Aucune autre donnée personnelle ou financière n\'est transmise.',
+                    s4Title: '4. Vos droits (RGPD) et suppression des données',
+                    s4Intro: 'Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d\'un contrôle complet sur vos informations :',
+                    s4PortTitle: 'Accès et portabilité :',
+                    s4PortBody: 'exportez l\'intégralité de vos données à tout moment au format .json ou .csv depuis Sauvegarde & Données → Sauvegarde universelle.',
+                    s4DelTitle: 'Effacement immédiat :',
+                    s4DelBody: 'supprimez toutes vos données locales en un geste depuis Sauvegarde & Données → Stockage local → Réinitialiser, ou en vidant les données du site dans les paramètres de votre navigateur.',
+                    s4ContactTitle: 'Contact et réclamation :',
+                    s4ContactBody: 'pour toute question relative à la confidentialité, écrivez à',
+                    navLegal: 'Mentions légales',
+                    navPrivacy: 'Confidentialité',
+                    navContact: 'Contact'
+                },
+                en: {
+                    dir: 'ltr',
+                    pageTitle: 'Privacy Policy — Kakeibō',
+                    brandSub: 'Mindful finance',
+                    themeLight: '☀ Light',
+                    themeDark: '☾ Dark',
+                    returnApp: '← Back to app',
+                    eyebrow: 'Data Protection',
+                    heading: 'Privacy Policy',
+                    subtitle: 'Last updated: 2026 • Local-First Architecture & GDPR',
+                    hlTitle: 'Core Principle (Local-First):',
+                    hlBody: 'no budget data, expenses, savings, loans or personal details entered in Kakeibō are collected, transmitted or stored on any Horizon Management server.',
+                    s1Title: '1. Data Controller',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (Sole Proprietor, EI)',
+                    s1ContactLbl: 'Contact:',
+                    s2Title: '2. Local Storage on Your Device',
+                    s2P1: 'All your financial data, preferences (language, currency, theme, confirmations) and lock settings (PIN hashed locally with salted SHA-256) remain exclusively in your browser\'s local storage',
+                    s2ProfileLocal: 'Optional profile details (first name, last name, title, date of birth, country/address, avatar), discovery tour state, Serenity Gauge data, reflection purchase history, and anonymous local usage milestones (containing no personal data and never transmitted) also remain exclusively on your device and are erased upon reset.',
+                    s2BioTitle: 'Biometric Unlock (WebAuthn):',
+                    s2BioBody: 'if you enable fingerprint or face recognition, authentication is handled natively by your device\'s operating system. No biometric data is ever read, collected, stored or transmitted by Kakeibō or Horizon Management.',
+                    s2P3: 'No advertising trackers, marketing cookies or third-party profiling tools are integrated into the application.',
+                    s3Title: '3. Optional Third-Party Services Triggered Only by You',
+                    s3Intro: 'If you voluntarily choose to use certain external features, data is exchanged directly between your device and the selected service:',
+                    s3CloudTitle: 'Personal Cloud Backup (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud):',
+                    s3CloudBody: 'OAuth authentication is initiated strictly at your request. For Google Drive, access is strictly restricted to the',
+                    s3CloudTail: 'scope (only the backup file created by the app). Backups are stored in your own Cloud storage.',
+                    s3EmailTitle: 'On-Demand Emails (EmailJS):',
+                    s3EmailBody: 'if you request a password reset link from the lock screen (or after a security lockout), or if you voluntarily submit the contact form, the details entered in that form are sent once to EmailJS solely to deliver that message.',
+                    s3AddrTitle: 'Address Autocomplete Suggestions (Onboarding):',
+                    s3AddrBody: 'while typing your address during onboarding, the search text may be sent briefly to public geocoding services (French BAN API, OpenStreetMap Nominatim or Photon) solely to suggest matching addresses. No other personal or financial data is transmitted.',
+                    s4Title: '4. Your GDPR Rights & Data Deletion',
+                    s4Intro: 'In accordance with the General Data Protection Regulation (GDPR), you retain full control over your data:',
+                    s4PortTitle: 'Access & Portability:',
+                    s4PortBody: 'export all your data anytime in .json or .csv format via Backup & Data → Universal Backup.',
+                    s4DelTitle: 'Immediate Erasure:',
+                    s4DelBody: 'erase all local data in one step via Backup & Data → Local storage → Reset, or by clearing site data in your browser settings.',
+                    s4ContactTitle: 'Contact & Inquiries:',
+                    s4ContactBody: 'for any privacy-related questions, email',
+                    navLegal: 'Legal Notice',
+                    navPrivacy: 'Privacy Policy',
+                    navContact: 'Contact'
+                },
+                de: {
+                    dir: 'ltr',
+                    pageTitle: 'Datenschutzerklärung — Kakeibō',
+                    brandSub: 'Bewusste Finanzen',
+                    themeLight: '☀ Hell',
+                    themeDark: '☾ Dunkel',
+                    returnApp: '← Zurück zur App',
+                    eyebrow: 'Datenschutz',
+                    heading: 'Datenschutzerklärung',
+                    subtitle: 'Zuletzt aktualisiert: 2026 • Local-First-Architektur & DSGVO',
+                    hlTitle: 'Grundprinzip (Local-First):',
+                    hlBody: 'keine in Kakeibō eingegebenen Budgetdaten, Ausgaben, Ersparnisse, Kredite oder persönlichen Angaben werden auf Servern von Horizon Management erfasst, übertragen oder gespeichert.',
+                    s1Title: '1. Verantwortlicher',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (Einzelunternehmen, EI)',
+                    s1ContactLbl: 'Kontakt:',
+                    s2Title: '2. Lokale Speicherung auf Ihrem Gerät',
+                    s2P1: 'Alle Finanzdaten, Einstellungen (Sprache, Währung, Design, Bestätigungen) und Sperreinstellungen (lokal mit gesalzenem SHA-256 gehashte PIN) verbleiben ausschließlich im lokalen Speicher Ihres Browsers',
+                    s2ProfileLocal: 'Optionale Profildaten (Vorname, Nachname, Anrede, Geburtsdatum, Land/Adresse, Avatar), der Stand der Entdeckungstour, die Gelassenheitsanzeige, der Verlauf geprüfter Kaufwünsche sowie anonyme lokale Nutzungsmeilensteine (ohne personenbezogene Daten und ohne Netzwerkübertragung) verbleiben ebenfalls ausschließlich auf Ihrem Gerät und werden beim Zurücksetzen gelöscht.',
+                    s2BioTitle: 'Biometrische Entsperrung (WebAuthn):',
+                    s2BioBody: 'wenn Sie Fingerabdruck- oder Gesichtserkennung aktivieren, erfolgt die Authentifizierung vollständig nativ durch Ihr Betriebssystem. Weder Kakeibō noch Horizon Management lesen, erfassen, speichern oder übertragen biometrische Daten.',
+                    s2P3: 'Die Anwendung enthält keinerlei Werbetracker, Marketing-Cookies oder Profiling-Dienste Dritter.',
+                    s3Title: '3. Optionale, nur durch Sie ausgelöste Drittanbieterdienste',
+                    s3Intro: 'Wenn Sie freiwillig externe Funktionen aktivieren, erfolgt der Austausch direkt zwischen Ihrem Gerät und dem gewählten Dienst:',
+                    s3CloudTitle: 'Persönliche Cloud-Sicherung (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud):',
+                    s3CloudBody: 'die OAuth-Anmeldung erfolgt ausschließlich auf Ihren Wunsch. Bei Google Drive ist der Zugriff strikt auf den Bereich',
+                    s3CloudTail: 'beschränkt (nur die von der App erstellte Sicherungsdatei). Die Dateien verbleiben in Ihrem eigenen Cloud-Speicher.',
+                    s3EmailTitle: 'E-Mail-Versand auf Anfrage (EmailJS):',
+                    s3EmailBody: 'wenn Sie auf dem Sperrbildschirm (oder nach einer Sicherheitssperre) einen Rücksetzlink anfordern oder freiwillig das Kontaktformular absenden, werden die dort eingegebenen Angaben einmalig an EmailJS übermittelt, um diese Nachricht zuzustellen.',
+                    s3AddrTitle: 'Adressvorschläge (Einrichtung):',
+                    s3AddrBody: 'während der Adresseingabe im Einrichtungsassistenten kann der eingegebene Suchtext punktuell an öffentliche Geokodierungsdienste (französische BAN-API, OpenStreetMap Nominatim oder Photon) gesendet werden, um passende Adressen vorzuschlagen. Es werden keine weiteren persönlichen oder finanziellen Daten übertragen.',
+                    s4Title: '4. Ihre Rechte (DSGVO) & Datenlöschung',
+                    s4Intro: 'Gemäß der Datenschutz-Grundverordnung (DSGVO) behalten Sie die volle Kontrolle über Ihre Daten:',
+                    s4PortTitle: 'Auskunft & Datenübertragbarkeit:',
+                    s4PortBody: 'exportieren Sie jederzeit alle Daten als .json oder .csv unter Sicherung & Daten → Universelle Sicherung.',
+                    s4DelTitle: 'Sofortige Löschung:',
+                    s4DelBody: 'löschen Sie alle lokalen Daten sofort unter Sicherung & Daten → Lokaler Speicher → Zurücksetzen oder über die Website-Daten in den Browsereinstellungen.',
+                    s4ContactTitle: 'Kontakt & Beschwerden:',
+                    s4ContactBody: 'bei Fragen zum Datenschutz schreiben Sie an',
+                    navLegal: 'Impressum',
+                    navPrivacy: 'Datenschutz',
+                    navContact: 'Kontakt'
+                },
+                es: {
+                    dir: 'ltr',
+                    pageTitle: 'Política de privacidad — Kakeibō',
+                    brandSub: 'Finanzas conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Oscuro',
+                    returnApp: '← Volver a la aplicación',
+                    eyebrow: 'Protección de datos',
+                    heading: 'Política de privacidad',
+                    subtitle: 'Última actualización: 2026 • Arquitectura Local-First y RGPD',
+                    hlTitle: 'Principio fundamental (Local-First):',
+                    hlBody: 'ningún dato presupuestario, gasto, ahorro, préstamo ni información personal introducida en Kakeibō se recopila, transmite o almacena en un servidor de Horizon Management.',
+                    s1Title: '1. Responsable del tratamiento',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (Empresaria Individual, EI)',
+                    s1ContactLbl: 'Contacto:',
+                    s2Title: '2. Almacenamiento local en tu dispositivo',
+                    s2P1: 'Todos tus datos financieros, preferencias (idioma, moneda, tema, confirmaciones) y ajustes de bloqueo (PIN cifrado localmente con SHA-256 con sal) permanecen exclusivamente en el almacenamiento local de tu navegador',
+                    s2ProfileLocal: 'Los datos opcionales de perfil (nombre, apellidos, tratamiento, fecha de nacimiento, país/dirección, avatar), el estado del recorrido guiado, el Indicador de Serenidad, el historial de compras reflexivas y los hitos locales de uso anónimos (sin datos personales ni envío en red) permanecen igualmente de forma exclusiva en tu dispositivo y se borran al restablecer.',
+                    s2BioTitle: 'Desbloqueo biométrico (WebAuthn):',
+                    s2BioBody: 'si activas la huella digital o el reconocimiento facial, la autenticación es gestionada de forma nativa por tu dispositivo. Ni Kakeibō ni Horizon Management leen, recopilan, almacenan ni transmiten datos biométricos.',
+                    s2P3: 'No se integra ningún rastreador publicitario, cookie de marketing ni herramienta de perfilado de terceros.',
+                    s3Title: '3. Servicios externos opcionales activados solo por el usuario',
+                    s3Intro: 'Si decides voluntariamente utilizar determinadas funciones externas, el intercambio se realiza directamente entre tu dispositivo y el servicio elegido:',
+                    s3CloudTitle: 'Copia en la nube personal (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud):',
+                    s3CloudBody: 'la autenticación OAuth se inicia únicamente a petición tuya. En Google Drive, el acceso se limita estrictamente al permiso',
+                    s3CloudTail: '(solo el archivo de copia creado por la app). Los archivos se guardan en tu propio espacio en la nube.',
+                    s3EmailTitle: 'Envío de correos bajo demanda (EmailJS):',
+                    s3EmailBody: 'si solicitas un enlace de restablecimiento de contraseña desde la pantalla bloqueada (o tras bloqueo de seguridad), o si envías voluntariamente el formulario de contacto, los datos introducidos en ese formulario se envían puntualmente a EmailJS únicamente para entregar el mensaje.',
+                    s3AddrTitle: 'Sugerencias de dirección (bienvenida):',
+                    s3AddrBody: 'al escribir tu dirección durante el asistente inicial, el texto buscado puede enviarse puntualmente a servicios públicos de geocodificación (API francesa BAN, OpenStreetMap Nominatim o Photon) únicamente para sugerir direcciones coincidentes. No se transmite ningún otro dato personal ni financiero.',
+                    s4Title: '4. Tus derechos (RGPD) y eliminación de datos',
+                    s4Intro: 'De conformidad con el Reglamento General de Protección de Datos (RGPD), tienes el control total sobre tu información:',
+                    s4PortTitle: 'Acceso y portabilidad:',
+                    s4PortBody: 'exporta todos tus datos en cualquier momento en formato .json o .csv desde Copia de seguridad y datos → Copia universal.',
+                    s4DelTitle: 'Eliminación inmediata:',
+                    s4DelBody: 'borra todos tus datos locales de una sola vez desde Copia de seguridad y Datos → Almacenamiento local → Restablecer, o borrando los datos del sitio en tu navegador.',
+                    s4ContactTitle: 'Contacto y reclamaciones:',
+                    s4ContactBody: 'para cualquier consulta sobre privacidad, escribe a',
+                    navLegal: 'Aviso legal',
+                    navPrivacy: 'Privacidad',
+                    navContact: 'Contacto'
+                },
+                pt: {
+                    dir: 'ltr',
+                    pageTitle: 'Política de privacidade — Kakeibō',
+                    brandSub: 'Finanças conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Escuro',
+                    returnApp: '← Voltar à aplicação',
+                    eyebrow: 'Proteção de dados',
+                    heading: 'Política de privacidade',
+                    subtitle: 'Última atualização: 2026 • Arquitetura Local-First e RGPD',
+                    hlTitle: 'Princípio fundamental (Local-First):',
+                    hlBody: 'nenhum dado orçamental, despesa, poupança, empréstimo ou informação pessoal inserida no Kakeibō é recolhida, transmitida ou armazenada num servidor da Horizon Management.',
+                    s1Title: '1. Responsável pelo tratamento',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (Empresária em Nome Individual, EI)',
+                    s1ContactLbl: 'Contacto:',
+                    s2Title: '2. Armazenamento local no seu dispositivo',
+                    s2P1: 'Todos os seus dados financeiros, preferências (idioma, moeda, tema, confirmações) e definições de bloqueio (PIN com hash local SHA-256 com sal) permanecem exclusivamente no armazenamento local do seu navegador',
+                    s2ProfileLocal: 'Os dados opcionais de perfil (nome, apelido, tratamento, data de nascimento, país/morada, avatar), o estado do percurso guiado, o Indicador de Serenidade, o histórico de compras refletidas e os marcos locais de utilização anónimos (sem dados pessoais nem envio em rede) permanecem também exclusivamente no seu dispositivo e são apagados ao redefinir.',
+                    s2BioTitle: 'Desbloqueio biométrico (WebAuthn):',
+                    s2BioBody: 'se ativar a impressão digital ou o reconhecimento facial, a autenticação é gerida nativamente pelo sistema do seu dispositivo. Nenhum dado biométrico é lido, recolhido, armazenado ou transmitido pelo Kakeibō ou pela Horizon Management.',
+                    s2P3: 'Não é integrado qualquer rastreador publicitário, cookie de marketing ou ferramenta de criação de perfis de terceiros.',
+                    s3Title: '3. Serviços externos opcionais acionados apenas pelo utilizador',
+                    s3Intro: 'Se optar voluntariamente por ativar certas funcionalidades externas, a comunicação ocorre diretamente entre o seu dispositivo e o serviço escolhido:',
+                    s3CloudTitle: 'Cópia pessoal na nuvem (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud):',
+                    s3CloudBody: 'a autenticação OAuth é iniciada apenas a seu pedido. No Google Drive, o acesso é estritamente limitado ao âmbito',
+                    s3CloudTail: '(apenas o ficheiro de cópia criado pela aplicação). Os ficheiros ficam guardados no seu próprio espaço na nuvem.',
+                    s3EmailTitle: 'Envio de e-mails a pedido (EmailJS):',
+                    s3EmailBody: 'se solicitar um link de redefinição de palavra-passe no ecrã bloqueado (ou após bloqueio de segurança), ou se enviar voluntariamente o formulário de contacto, os dados introduzidos nesse formulário são enviados pontualmente à EmailJS apenas para entregar a mensagem.',
+                    s3AddrTitle: 'Sugestões de morada (assistente inicial):',
+                    s3AddrBody: 'ao introduzir a sua morada durante o assistente inicial, o texto pesquisado pode ser enviado pontualmente a serviços públicos de geocodificação (API francesa BAN, OpenStreetMap Nominatim ou Photon) apenas para sugerir moradas correspondentes. Nenhum outro dado pessoal ou financeiro é transmitido.',
+                    s4Title: '4. Os seus direitos (RGPD) e eliminação de dados',
+                    s4Intro: 'De acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD), tem controlo total sobre os seus dados:',
+                    s4PortTitle: 'Acesso e portabilidade:',
+                    s4PortBody: 'exporte todos os seus dados a qualquer momento em .json ou .csv através de Cópia de segurança e dados → Cópia universal.',
+                    s4DelTitle: 'Eliminação imediata:',
+                    s4DelBody: 'apague todos os seus dados locais num só passo através de Cópia de segurança e Dados → Armazenamento local → Redefinir, ou limpando os dados do site no navegador.',
+                    s4ContactTitle: 'Contacto e reclamações:',
+                    s4ContactBody: 'para qualquer questão relativa à privacidade, escreva para',
+                    navLegal: 'Menções legais',
+                    navPrivacy: 'Privacidade',
+                    navContact: 'Contacto'
+                },
+                ar: {
+                    dir: 'rtl',
+                    pageTitle: 'سياسة الخصوصية — Kakeibō',
+                    brandSub: 'إدارة مالية واعية',
+                    themeLight: '☀ فاتح',
+                    themeDark: '☾ داكن',
+                    returnApp: 'العودة إلى التطبيق →',
+                    eyebrow: 'حماية البيانات',
+                    heading: 'سياسة الخصوصية',
+                    subtitle: 'آخر تحديث: 2026 • بنية محلية أولاً واللائحة الأوروبية GDPR',
+                    hlTitle: 'المبدأ الأساسي (محلي أولاً Local-First):',
+                    hlBody: 'لا يتم جمع أو إرسال أو تخزين أي بيانات ميزانية أو مصروفات أو مدخرات أو قروض أو معلومات شخصية يتم إدخالها في Kakeibō على أي خادم تابع لـ Horizon Management.',
+                    s1Title: '1. مسؤول معالجة البيانات',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (مؤسسة فردية EI)',
+                    s1ContactLbl: 'التواصل:',
+                    s2Title: '2. التخزين المحلي على جهازك',
+                    s2P1: 'تبقى جميع بياناتك المالية وتفضيلاتك (اللغة، العملة، المظهر، التأكيدات) وإعدادات القفل (رمز PIN مشفّر محلياً عبر SHA-256 مع ملح) حصرياً داخل التخزين المحلي لمتصفحك',
+                    s2ProfileLocal: 'تبقى كذلك بيانات الملف الشخصي الاختيارية (الاسم، اللقب، الصفة، تاريخ الميلاد، البلد/العنوان، الصورة الرمزية)، وحالة الجولة الإرشادية، ومؤشر الصفاء، وسجل المشتريات المدروسة، ومؤشرات الاستخدام المحلية المجهولة (دون أي بيانات شخصية ودون أي إرسال عبر الشبكة) حصرياً على جهازك وتُحذف عند إعادة التعيين.',
+                    s2BioTitle: 'الفتح بالبصمة (WebAuthn):',
+                    s2BioBody: 'عند تفعيل بصمة الإصبع أو التعرف على الوجه، تتم المصادقة بالكامل عبر نظام جهازك الأصلي. لا يتم أبداً قراءة أو جمع أو تخزين أو نقل أي بيانات حيوية بواسطة Kakeibō أو Horizon Management.',
+                    s2P3: 'لا يحتوي التطبيق على أي متتبعات إعلانية أو ملفات تعريف ارتباط تسويقية أو أدوات تتبع تابعة لجهات خارجية.',
+                    s3Title: '3. خدمات خارجية اختيارية تُفعّل فقط بطلب منك',
+                    s3Intro: 'إذا اخترت طوعاً تفعيل بعض الميزات الخارجية، يتم الاتصال مباشرة بين جهازك والخدمة المختارة:',
+                    s3CloudTitle: 'النسخ السحابي الشخصي (Google Drive، Microsoft OneDrive، Dropbox، Box، pCloud):',
+                    s3CloudBody: 'تبدأ مصادقة OAuth بناءً على طلبك فقط. بالنسبة لـ Google Drive، يقتصر الوصول حصرياً على النطاق',
+                    s3CloudTail: '(ملف النسخة الاحتياطية الذي ينشئه التطبيق فقط)، وتُحفظ الملفات في مساحتك السحابية الخاصة.',
+                    s3EmailTitle: 'إرسال رسائل البريد عند الطلب (EmailJS):',
+                    s3EmailBody: 'عند طلب رابط إعادة تعيين كلمة المرور من شاشة القفل (أو بعد القفل الأمني)، أو عند إرسال نموذج التواصل طوعاً، تُرسل البيانات المدخلة في النموذج مرة واحدة إلى EmailJS فقط لتوصيل تلك الرسالة.',
+                    s3AddrTitle: 'اقتراحات العنوان (الإعداد الأولي):',
+                    s3AddrBody: 'أثناء كتابة عنوانك في معالج الإعداد الأولي، قد يُرسل نص البحث مؤقتاً إلى خدمات تحديد العناوين العامة (واجهة BAN الفرنسية أو OpenStreetMap Nominatim أو Photon) فقط لاقتراح عناوين مطابقة، دون إرسال أي بيانات شخصية أو مالية أخرى.',
+                    s4Title: '4. حقوقك (GDPR) وحذف البيانات',
+                    s4Intro: 'وفقاً للائحة العامة لحماية البيانات (GDPR)، تملك تحكماً كاملاً في بياناتك:',
+                    s4PortTitle: 'الوصول وقابلية النقل:',
+                    s4PortBody: 'صدّر جميع بياناتك في أي وقت بصيغة .json أو .csv عبر النسخ الاحتياطي والبيانات ← النسخ الشامل.',
+                    s4DelTitle: 'الحذف الفوري:',
+                    s4DelBody: 'احذف جميع بياناتك المحلية فوراً عبر النسخ الاحتياطي والبيانات ← التخزين المحلي ← إعادة التعيين، أو بمسح بيانات الموقع في إعدادات متصفحك.',
+                    s4ContactTitle: 'التواصل والاستفسارات:',
+                    s4ContactBody: 'لأي استفسار متعلق بالخصوصية، راسلنا على',
+                    navLegal: 'الإشعار القانوني',
+                    navPrivacy: 'الخصوصية',
+                    navContact: 'اتصل بنا'
+                },
+                th: {
+                    dir: 'ltr',
+                    pageTitle: 'นโยบายความเป็นส่วนตัว — Kakeibō',
+                    brandSub: 'การเงินอย่างมีสติ',
+                    themeLight: '☀ สว่าง',
+                    themeDark: '☾ มืด',
+                    returnApp: '← กลับไปยังแอป',
+                    eyebrow: 'การคุ้มครองข้อมูล',
+                    heading: 'นโยบายความเป็นส่วนตัว',
+                    subtitle: 'อัปเดตล่าสุด: 2026 • สถาปัตยกรรม Local-First และ GDPR',
+                    hlTitle: 'หลักการสำคัญ (Local-First):',
+                    hlBody: 'ข้อมูลด้านงบประมาณ รายจ่าย เงินออม เงินกู้ หรือข้อมูลส่วนบุคคลที่คุณกรอกใน Kakeibō จะไม่ถูกเก็บรวบรวม ส่ง หรือจัดเก็บบนเซิร์ฟเวอร์ของ Horizon Management แต่อย่างใด',
+                    s1Title: '1. ผู้ควบคุมข้อมูล',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management (ผู้ประกอบการบุคคลธรรมดา EI)',
+                    s1ContactLbl: 'ติดต่อ:',
+                    s2Title: '2. การจัดเก็บข้อมูลภายในอุปกรณ์ของคุณ',
+                    s2P1: 'ข้อมูลทางการเงิน การตั้งค่า (ภาษา สกุลเงิน ธีม การยืนยัน) และการตั้งค่าล็อก (รหัส PIN ที่แฮชด้วย SHA-256 พร้อม salt บนอุปกรณ์) จะถูกเก็บไว้เฉพาะในพื้นที่จัดเก็บในเบราว์เซอร์ของคุณเท่านั้น',
+                    s2ProfileLocal: 'ข้อมูลโปรไฟล์เสริม (ชื่อ นามสกุล คำนำหน้า วันเกิด ประเทศ/ที่อยู่ อวาตาร์) สถานะทัวร์แนะนำ มาตรวัดความสงบ ประวัติรายการที่พิจารณาก่อนซื้อ และตัวชี้วัดการใช้งานภายในเครื่องแบบไม่ระบุตัวตน (ไม่มีข้อมูลส่วนบุคคลและไม่ส่งผ่านเครือข่าย) จะถูกเก็บไว้เฉพาะบนอุปกรณ์ของคุณเช่นกัน และจะถูกลบออกทั้งหมดเมื่อรีเซ็ต',
+                    s2BioTitle: 'การปลดล็อกด้วยไบโอเมตริกซ์ (WebAuthn):',
+                    s2BioBody: 'หากคุณเปิดใช้งานลายนิ้วมือหรือการจดจำใบหน้า การยืนยันตัวตนจะดำเนินการโดยระบบปฏิบัติการของอุปกรณ์คุณทั้งหมด Kakeibō และ Horizon Management จะไม่อ่าน เก็บ บันทึก หรือส่งข้อมูลไบโอเมตริกซ์ใดๆ',
+                    s2P3: 'แอปพลิเคชันไม่มีตัวติดตามโฆษณา คุกกี้การตลาด หรือเครื่องมือวิเคราะห์พฤติกรรมจากบุคคลที่สาม',
+                    s3Title: '3. บริการเสริมจากบุคคลที่สามที่ผู้ใช้เลือกเปิดใช้งานเอง',
+                    s3Intro: 'หากคุณเลือกใช้ฟีเจอร์ภายนอกบางอย่างด้วยความสมัครใจ การเชื่อมต่อจะเกิดขึ้นโดยตรงระหว่างอุปกรณ์ของคุณกับบริการที่เลือก:',
+                    s3CloudTitle: 'การสำรองข้อมูลคลาวด์ส่วนตัว (Google Drive, Microsoft OneDrive, Dropbox, Box, pCloud):',
+                    s3CloudBody: 'การยืนยันตัวตน OAuth จะเริ่มขึ้นเฉพาะเมื่อคุณสั่งงาน สำหรับ Google Drive สิทธิ์การเข้าถึงจะจำกัดเฉพาะขอบเขต',
+                    s3CloudTail: '(เข้าถึงได้เฉพาะไฟล์สำรองที่แอปสร้างขึ้น) และไฟล์จะถูกเก็บไว้ในพื้นที่คลาวด์ของคุณเอง',
+                    s3EmailTitle: 'การส่งอีเมลตามคำขอ (EmailJS):',
+                    s3EmailBody: 'หากคุณขอลิงก์รีเซ็ตรหัสผ่านจากหน้าจอล็อก (หรือหลังถูกล็อกเพื่อความปลอดภัย) หรือส่งแบบฟอร์มติดต่อด้วยความสมัครใจ ข้อมูลที่กรอกในแบบฟอร์มนั้นจะถูกส่งไปยัง EmailJS ชั่วคราวเพื่อจัดส่งข้อความดังกล่าวเท่านั้น',
+                    s3AddrTitle: 'คำแนะนำที่อยู่อัตโนมัติ (หน้าเริ่มต้น):',
+                    s3AddrBody: 'ระหว่างพิมพ์ที่อยู่ในขั้นตอนตั้งค่าเริ่มต้น ข้อความค้นหาอาจถูกส่งไปยังบริการระบุพิกัดสาธารณะ (French BAN API, OpenStreetMap Nominatim หรือ Photon) เพื่อแสดงรายการที่อยู่ที่ตรงกันเท่านั้น โดยไม่มีการส่งข้อมูลส่วนบุคคลหรือข้อมูลการเงินอื่นใด',
+                    s4Title: '4. สิทธิของคุณตาม GDPR และการลบข้อมูล',
+                    s4Intro: 'ตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล (GDPR) คุณมีสิทธิ์ควบคุมข้อมูลของคุณอย่างเต็มที่:',
+                    s4PortTitle: 'การเข้าถึงและการโอนย้ายข้อมูล:',
+                    s4PortBody: 'ส่งออกข้อมูลทั้งหมดของคุณได้ทุกเมื่อเป็นไฟล์ .json หรือ .csv ผ่าน การสำรองข้อมูลและข้อมูล → การสำรองข้อมูลสากล',
+                    s4DelTitle: 'การลบข้อมูลทันที:',
+                    s4DelBody: 'ลบข้อมูลทั้งหมดในเครื่องได้ทันทีผ่าน สำรองข้อมูลและข้อมูลแอป → พื้นที่จัดเก็บในเครื่อง → รีเซ็ต หรือโดยการล้างข้อมูลเว็บไซต์ในเบราว์เซอร์ของคุณ',
+                    s4ContactTitle: 'การติดต่อและข้อร้องเรียน:',
+                    s4ContactBody: 'หากมีคำถามเกี่ยวกับความเป็นส่วนตัว โปรดส่งอีเมลมาที่',
+                    navLegal: 'ข้อมูลทางกฎหมาย',
+                    navPrivacy: 'ความเป็นส่วนตัว',
+                    navContact: 'ติดต่อ'
+                },
+                ja: {
+                    dir: 'ltr',
+                    pageTitle: 'プライバシーポリシー — Kakeibō',
+                    brandSub: 'マインドフルな家計管理',
+                    themeLight: '☀ ライト',
+                    themeDark: '☾ ダーク',
+                    returnApp: '← アプリに戻る',
+                    eyebrow: 'データ保護',
+                    heading: 'プライバシーポリシー',
+                    subtitle: '最終更新: 2026 • ローカルファースト設計 & GDPR',
+                    hlTitle: '基本原則（ローカルファースト）：',
+                    hlBody: 'Kakeibō に入力された予算、支出、貯蓄、ローン、個人情報は、Horizon Management のサーバーへ収集・送信・保存されることは一切ありません。',
+                    s1Title: '1. データ管理者',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management（個人事業主・EI）',
+                    s1ContactLbl: 'お問い合わせ：',
+                    s2Title: '2. 端末内でのローカル保存',
+                    s2P1: 'すべての家計データ、設定（言語、通貨、テーマ、確認ダイアログ）、およびロック設定（ソルト付き SHA-256 でローカルハッシュ化された PIN）は、お使いのブラウザのローカルストレージ内にのみ保存されます',
+                    s2ProfileLocal: '任意のプロフィール情報（名、姓、敬称・性別区分、生年月日、国・住所、アバター）、ガイドツアーの進行状況、安心ゲージの状態、衝動買い見送り履歴、および匿名のローカル利用マイルストーン（個人情報を含まず、外部送信もされません）も同様に端末内のみに保存され、リセット時にすべて消去されます。',
+                    s2BioTitle: '生体認証ロック解除（WebAuthn）：',
+                    s2BioBody: '指紋認証や顔認証を有効にした場合、認証はお使いの端末のOSによってネイティブに処理されます。Kakeibō や Horizon Management が生体データを読み取り、収集、保存、送信することは一切ありません。',
+                    s2P3: '広告トラッカー、マーケティング用 Cookie、サードパーティのプロファイリングツールは一切組み込まれていません。',
+                    s3Title: '3. 利用者の操作によってのみ起動される任意の外部サービス',
+                    s3Intro: '外部機能を任意でご利用になる場合、通信はお使いの端末と選択されたサービス間で直接行われます：',
+                    s3CloudTitle: '個人クラウドバックアップ（Google Drive、Microsoft OneDrive、Dropbox、Box、pCloud）：',
+                    s3CloudBody: 'OAuth 認証は利用者の明示的な操作時のみ開始されます。Google Drive のアクセス権限は',
+                    s3CloudTail: 'スコープ（本アプリが作成したバックアップファイルのみ）に厳格に限定され、ファイルはご自身のクラウド領域に保存されます。',
+                    s3EmailTitle: 'リクエスト時のメール送信（EmailJS）：',
+                    s3EmailBody: 'ロック画面（またはセキュリティロック後）からパスワードリセットリンクをリクエストした場合、または任意でお問い合わせフォームを送信した場合、フォームに入力された内容はそのメッセージを届けるためだけに一度 EmailJS へ送信されます。',
+                    s3AddrTitle: '住所候補の自動補完（初期設定）：',
+                    s3AddrBody: '初期設定ウィザードで住所を入力する際、一致する住所候補を表示するためだけに、入力された検索テキストが公開ジオコーディングサービス（フランス BAN API、OpenStreetMap Nominatim、または Photon）へ一時的に送信される場合があります。その他の個人情報や家計データは送信されません。',
+                    s4Title: '4. GDPR に基づく権利およびデータ削除',
+                    s4Intro: 'EU一般データ保護規則（GDPR）に基づき、ご自身のデータを完全に管理できます：',
+                    s4PortTitle: 'アクセスおよびデータポータビリティ：',
+                    s4PortBody: '「バックアップ＆データ → ユニバーサルバックアップ」からいつでも .json または .csv 形式で全データを書き出せます。',
+                    s4DelTitle: '即時削除：',
+                    s4DelBody: '「バックアップとデータ → ローカルストレージ → リセット」から、またはブラウザのサイトデータ消去により、端末内の全データを即座に削除できます。',
+                    s4ContactTitle: 'お問い合わせ：',
+                    s4ContactBody: 'プライバシーに関するご質問は以下までご連絡ください：',
+                    navLegal: '法的表記',
+                    navPrivacy: 'プライバシー',
+                    navContact: 'お問い合わせ'
+                },
+                zh: {
+                    dir: 'ltr',
+                    pageTitle: '隐私政策 — Kakeibō',
+                    brandSub: '正念财务管理',
+                    themeLight: '☀ 浅色',
+                    themeDark: '☾ 深色',
+                    returnApp: '← 返回应用',
+                    eyebrow: '数据保护',
+                    heading: '隐私政策',
+                    subtitle: '最后更新：2026 • 本地优先架构与 GDPR',
+                    hlTitle: '核心原则（本地优先 Local-First）：',
+                    hlBody: '您在 Kakeibō 中输入的任何预算、支出、储蓄、贷款或个人信息均不会被收集、传输或存储至 Horizon Management 的任何服务器。',
+                    s1Title: '1. 数据控制者',
+                    s1CtrlName: 'Roseline Escaravage — Horizon Management（个人独资企业主 EI）',
+                    s1ContactLbl: '联系方式：',
+                    s2Title: '2. 您设备上的本地存储',
+                    s2P1: '您的所有财务数据、偏好设置（语言、货币、主题、确认提示）以及锁屏设置（使用本地加盐 SHA-256 哈希的 PIN 码）均仅保存在您浏览器的本地存储中',
+                    s2ProfileLocal: '可选的个人资料信息（名、姓、称谓、出生日期、国家/地址、头像）、探索引导进度、安心指数状态、理性消费记录以及匿名本地使用里程碑（不含任何个人数据且绝不进行网络传输）同样仅保存在您的设备上，并会在重置时全部清除。',
+                    s2BioTitle: '生物识别解锁（WebAuthn）：',
+                    s2BioBody: '若您启用指纹或面容识别，身份验证完全由您设备的操作系统原生处理。Kakeibō 或 Horizon Management 绝不会读取、收集、存储或传输任何生物特征数据。',
+                    s2P3: '本应用不集成任何广告追踪器、营销 Cookie 或第三方用户画像分析工具。',
+                    s3Title: '3. 仅由用户主动触发的可选第三方服务',
+                    s3Intro: '若您自愿选择启用部分外部功能，数据仅在您的设备与所选服务之间直接交换：',
+                    s3CloudTitle: '个人云端备份（Google Drive、Microsoft OneDrive、Dropbox、Box、pCloud）：',
+                    s3CloudBody: 'OAuth 授权仅在您主动请求时启动。对于 Google Drive，访问权限严格限制在',
+                    s3CloudTail: '范围内（仅限本应用创建的备份文件），备份文件保存在您自己的云盘空间中。',
+                    s3EmailTitle: '按需邮件发送（EmailJS）：',
+                    s3EmailBody: '当您从锁屏界面（或安全锁定后）请求密码重置链接，或主动提交联系表单时，表单中填写的内容仅会单次发送至 EmailJS，专门用于投递该邮件。',
+                    s3AddrTitle: '地址自动补全建议（引导设置）：',
+                    s3AddrBody: '在初次引导中输入地址时，所输入的搜索文本可能会单次发送至公共地理编码服务（法国 BAN API、OpenStreetMap Nominatim 或 Photon），仅用于提供匹配的地址建议，不会传输任何其他个人或财务数据。',
+                    s4Title: '4. 您的 GDPR 权利与数据删除',
+                    s4Intro: '根据《通用数据保护条例》（GDPR），您对自己的数据拥有完全控制权：',
+                    s4PortTitle: '访问与可携权：',
+                    s4PortBody: '可随时在“备份与数据 → 通用备份”中以 .json 或 .csv 格式导出全部数据。',
+                    s4DelTitle: '立即删除：',
+                    s4DelBody: '可在“备份与数据 → 本地存储 → 重置”中一键清除全部本地数据，或在浏览器设置中清除站点数据。',
+                    s4ContactTitle: '联系与申诉：',
+                    s4ContactBody: '如有任何隐私相关问题，请致信',
+                    navLegal: '法律声明',
+                    navPrivacy: '隐私政策',
+                    navContact: '联系我们'
+                }
+            };
+
+            function resolveLang() {
+                try {
+                    const urlLang = new URLSearchParams(window.location.search).get('lang');
+                    if (urlLang && I18N[urlLang]) return urlLang;
+                } catch {}
+                try {
+                    const saved = localStorage.getItem(LANG_KEY);
+                    if (saved && I18N[saved]) return saved;
+                } catch {}
+                return 'fr';
+            }
+
+            let activeLang = resolveLang();
+
+            function applyTheme() {
+                const saved = localStorage.getItem(THEME_KEY);
+                const isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', isDark);
+                const dict = I18N[activeLang] || I18N.fr;
+                const btn = document.getElementById('themeToggleBtn');
+                if (btn) btn.textContent = isDark ? dict.themeLight : dict.themeDark;
+            }
+
+            function applyLang(lang) {
+                activeLang = I18N[lang] ? lang : 'fr';
+                const dict = I18N[activeLang];
+                document.documentElement.lang = activeLang;
+                document.documentElement.dir = dict.dir || 'ltr';
+                document.title = dict.pageTitle;
+                const sel = document.getElementById('pageLangSelect');
+                if (sel) sel.value = activeLang;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (key && dict[key] !== undefined) el.textContent = dict[key];
+                });
+                document.querySelectorAll('[data-cross-page]').forEach(function (link) {
+                    const base = link.getAttribute('data-cross-page');
+                    if (base) link.setAttribute('href', base + '?lang=' + encodeURIComponent(activeLang));
+                });
+                applyTheme();
+            }
+
+            applyLang(activeLang);
+
+            document.getElementById('pageLangSelect')?.addEventListener('change', function (e) {
+                const next = e.target.value;
+                if (!I18N[next]) return;
+                try { localStorage.setItem(LANG_KEY, next); } catch {}
+                try {
+                    const u = new URL(window.location.href);
+                    u.searchParams.set('lang', next);
+                    window.history.replaceState({}, '', u.toString());
+                } catch {}
+                applyLang(next);
+            });
+            document.getElementById('themeToggleBtn')?.addEventListener('click', function () {
+                const nextDark = !document.documentElement.classList.contains('dark');
+                localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+                applyTheme();
+            });
+            document.getElementById('returnAppBtn')?.addEventListener('click', function (e) {
+                if (window.opener && !window.opener.closed) {
+                    e.preventDefault();
+                    window.close();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

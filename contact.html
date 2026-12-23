@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://api.emailjs.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <title>Contact &amp; Support — Kakeibō</title>
+    <meta name="theme-color" content="#254EDB">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23254EDB'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='serif'>家</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async defer></script>
+    <style>
+        :root {
+            --bg: #F7F5F0;
+            --card: #FFFFFF;
+            --surface: #FBF9F5;
+            --text: #1F2933;
+            --muted: #52606D;
+            --border: #E5E0D8;
+            --accent: #254EDB;
+            --accent-hover: #1D4ED8;
+            --accent-soft: rgba(37, 78, 219, 0.09);
+            --matcha: #3D7A5E;
+            --matcha-soft: rgba(61, 122, 94, 0.12);
+            --danger: #D94848;
+            --danger-soft: rgba(217, 72, 72, 0.1);
+        }
+        html.dark {
+            --bg: #0F172A;
+            --card: #1E293B;
+            --surface: #0F172A;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --border: #334155;
+            --accent: #60A5FA;
+            --accent-hover: #3B82F6;
+            --accent-soft: rgba(96, 165, 250, 0.14);
+            --matcha: #34D399;
+            --matcha-soft: rgba(52, 211, 153, 0.14);
+            --danger: #F87171;
+            --danger-soft: rgba(248, 113, 113, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 16px 56px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #254EDB;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(37, 78, 219, 0.24);
+        }
+        .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; }
+        .brand-sub { font-size: 12px; color: var(--muted); }
+        .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn, .lang-select {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .lang-select {
+            padding: 8px 12px;
+            outline: none;
+        }
+        .btn:hover, .lang-select:hover, .lang-select:focus { border-color: var(--accent); color: var(--accent); }
+        .btn:active { transform: scale(0.98); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            margin: 0 0 22px;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        form { display: grid; gap: 16px; }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 560px) {
+            .row-2 { grid-template-columns: 1fr 1fr; }
+        }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--accent);
+        }
+        .field textarea { min-height: 130px; resize: vertical; }
+        .status-box {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .status-box.success {
+            display: block;
+            background: var(--matcha-soft);
+            color: var(--matcha);
+            border: 1px solid rgba(61, 122, 94, 0.25);
+        }
+        .status-box.error {
+            display: block;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid rgba(217, 72, 72, 0.25);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 14px;
+            background: #254EDB;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+        }
+        .submit-btn:hover { background: var(--accent-hover); }
+        .submit-btn:active { transform: scale(0.99); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .form-hint {
+            margin: 0;
+            font-size: 11.5px;
+            color: var(--muted);
+            text-align: center;
+        }
+        .footer-nav {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-nav a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <a href="index.html" id="backHomeBrand" class="brand">
+                <span class="logo-badge" aria-hidden="true">家</span>
+                <span>
+                    <span class="brand-title" style="display:block;">Kakeibō</span>
+                    <span class="brand-sub" data-i18n="brandSub">Finance consciente</span>
+                </span>
+            </a>
+            <div class="actions">
+                <select id="pageLangSelect" class="lang-select" aria-label="Language">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="pt">Português</option>
+                    <option value="ar">العربية</option>
+                    <option value="th">ไทย</option>
+                    <option value="ja">日本語</option>
+                    <option value="zh">中文</option>
+                </select>
+                <button type="button" id="themeToggleBtn" class="btn" aria-label="Theme">Thème</button>
+                <a href="index.html" id="returnAppBtn" class="btn" data-i18n="returnApp">← Retour à l'application</a>
+            </div>
+        </header>
+
+        <main class="card">
+            <span class="eyebrow" data-i18n="eyebrow">Support Horizon Management</span>
+            <h1 data-i18n="heading">Contact &amp; Assistance</h1>
+            <p class="subtitle" data-i18n="subtitle">Besoin d'aide sur Kakeibō, d'un accompagnement technique ou envie de partager une suggestion ? Envoyez directement votre message à l'équipe Horizon Management.</p>
+
+            <form id="contactDirectForm">
+                <div class="field">
+                    <label for="contactSubject" data-i18n="subjectLbl">Sujet</label>
+                    <select id="contactSubject" required>
+                        <option value="general" data-i18n="optGeneral">Question générale</option>
+                        <option value="support" data-i18n="optSupport">Support technique</option>
+                        <option value="suggestion" data-i18n="optSuggestion">Suggestion d'amélioration</option>
+                        <option value="privacy" data-i18n="optPrivacy">Confidentialité</option>
+                    </select>
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label for="contactName" data-i18n="nameLbl">Votre nom (optionnel)</label>
+                        <input type="text" id="contactName" autocomplete="name" placeholder="Ex. Camille">
+                    </div>
+
+                    <div class="field">
+                        <label for="contactReplyEmail" data-i18n="replyEmailLbl">Votre e-mail de réponse (optionnel)</label>
+                        <input type="email" id="contactReplyEmail" autocomplete="email" placeholder="vous@exemple.com">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="contactMessage" data-i18n="messageLbl">Votre message</label>
+                    <textarea id="contactMessage" required placeholder="Décrivez votre question, votre suggestion ou le comportement observé..."></textarea>
+                </div>
+
+                <div id="contactStatusBox" class="status-box" role="status" aria-live="polite"></div>
+
+                <button type="submit" id="contactSendBtn" class="submit-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                        <path d="M22 2 11 13"></path>
+                    </svg>
+                    <span id="contactSendLabel" data-i18n="submitBtn">Envoyer</span>
+                </button>
+                <p class="form-hint" data-i18n="formHint">Nous prenons le temps de répondre à chaque demande. Aucune donnée budgétaire n'est transmise.</p>
+            </form>
+        </main>
+
+        <nav class="footer-nav" aria-label="Legal and contact links">
+            <a href="mentions-legales.html" data-cross-page="mentions-legales.html" data-i18n="navLegal">Mentions légales</a>
+            <span>•</span>
+            <a href="confidentialite.html" data-cross-page="confidentialite.html" data-i18n="navPrivacy">Confidentialité</a>
+            <span>•</span>
+            <a href="contact.html" data-cross-page="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            const THEME_KEY = 'kakeibo_theme_2026';
+            const LANG_KEY = 'kakeibo_lang_2026';
+            const EMAILJS_CONFIG = {
+                SERVICE_ID: 'service_qdz75tf',
+                TEMPLATE_ID: 'template_62keizi',
+                CONTACT_TEMPLATE_ID: 'template_orumntq',
+                PUBLIC_KEY: 'fheuuWNz26YYaqXUK'
+            };
+            const I18N = {
+                fr: {
+                    dir: 'ltr',
+                    pageTitle: 'Contact & Support — Kakeibō',
+                    brandSub: 'Finance consciente',
+                    themeLight: '☀ Clair',
+                    themeDark: '☾ Sombre',
+                    returnApp: '← Retour à l\'application',
+                    eyebrow: 'Support Horizon Management',
+                    heading: 'Contact & Assistance',
+                    subtitle: 'Besoin d\'aide sur Kakeibō, d\'un accompagnement technique ou envie de partager une suggestion ? Envoyez directement votre message à l\'équipe Horizon Management.',
+                    subjectLbl: 'Sujet',
+                    optGeneral: 'Question générale',
+                    optSupport: 'Support technique',
+                    optSuggestion: 'Suggestion d\'amélioration',
+                    optPrivacy: 'Confidentialité',
+                    nameLbl: 'Votre nom (optionnel)',
+                    namePh: 'Ex. Camille',
+                    replyEmailLbl: 'Votre e-mail de réponse (optionnel)',
+                    replyEmailPh: 'vous@exemple.com',
+                    messageLbl: 'Votre message',
+                    messagePh: 'Décrivez votre question, votre suggestion ou le comportement observé...',
+                    submitBtn: 'Envoyer',
+                    sendingBtn: 'Envoi en cours...',
+                    statusSuccess: 'Message envoyé avec succès. Merci pour votre retour !',
+                    statusError: 'Impossible d\'envoyer le message pour le moment. Veuillez réessayer.',
+                    statusOffline: 'Connexion internet requise pour envoyer votre message.',
+                    statusEmailInvalid: 'Veuillez saisir une adresse e-mail valide.',
+                    formHint: 'Nous prenons le temps de répondre à chaque demande. Aucune donnée budgétaire n\'est transmise.',
+                    navLegal: 'Mentions légales',
+                    navPrivacy: 'Confidentialité',
+                    navContact: 'Contact'
+                },
+                en: {
+                    dir: 'ltr',
+                    pageTitle: 'Contact & Support — Kakeibō',
+                    brandSub: 'Mindful finance',
+                    themeLight: '☀ Light',
+                    themeDark: '☾ Dark',
+                    returnApp: '← Back to app',
+                    eyebrow: 'Horizon Management Support',
+                    heading: 'Contact & Support',
+                    subtitle: 'Need help with Kakeibō, technical assistance or want to share a suggestion? Send your message directly to the Horizon Management team.',
+                    subjectLbl: 'Subject',
+                    optGeneral: 'General question',
+                    optSupport: 'Technical support',
+                    optSuggestion: 'Feature suggestion',
+                    optPrivacy: 'Privacy',
+                    nameLbl: 'Your name (optional)',
+                    namePh: 'e.g. Alex',
+                    replyEmailLbl: 'Reply email (optional)',
+                    replyEmailPh: 'you@example.com',
+                    messageLbl: 'Your message',
+                    messagePh: 'Describe your question, suggestion or issue...',
+                    submitBtn: 'Send',
+                    sendingBtn: 'Sending...',
+                    statusSuccess: 'Message sent successfully. Thank you for reaching out!',
+                    statusError: 'Unable to send your message right now. Please try again.',
+                    statusOffline: 'An internet connection is required to send your message.',
+                    statusEmailInvalid: 'Please enter a valid email address.',
+                    formHint: 'We take the time to answer every inquiry. No financial data is transmitted.',
+                    navLegal: 'Legal Notice',
+                    navPrivacy: 'Privacy Policy',
+                    navContact: 'Contact'
+                },
+                de: {
+                    dir: 'ltr',
+                    pageTitle: 'Kontakt & Support — Kakeibō',
+                    brandSub: 'Bewusste Finanzen',
+                    themeLight: '☀ Hell',
+                    themeDark: '☾ Dunkel',
+                    returnApp: '← Zurück zur App',
+                    eyebrow: 'Horizon Management Support',
+                    heading: 'Kontakt & Hilfe',
+                    subtitle: 'Benötigen Sie Hilfe zu Kakeibō, technische Unterstützung oder möchten Sie einen Vorschlag teilen? Senden Sie Ihre Nachricht direkt an das Team von Horizon Management.',
+                    subjectLbl: 'Betreff',
+                    optGeneral: 'Allgemeine Frage',
+                    optSupport: 'Technischer Support',
+                    optSuggestion: 'Verbesserungsvorschlag',
+                    optPrivacy: 'Datenschutz',
+                    nameLbl: 'Ihr Name (optional)',
+                    namePh: 'z. B. Lukas',
+                    replyEmailLbl: 'Antwort-E-Mail (optional)',
+                    replyEmailPh: 'sie@beispiel.de',
+                    messageLbl: 'Ihre Nachricht',
+                    messagePh: 'Beschreiben Sie Ihre Frage, Ihren Vorschlag oder das beobachtete Verhalten...',
+                    submitBtn: 'Senden',
+                    sendingBtn: 'Wird gesendet...',
+                    statusSuccess: 'Nachricht erfolgreich gesendet. Vielen Dank für Ihre Rückmeldung!',
+                    statusError: 'Nachricht konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut.',
+                    statusOffline: 'Zum Senden Ihrer Nachricht ist eine Internetverbindung erforderlich.',
+                    statusEmailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+                    formHint: 'Wir beantworten jede Anfrage sorgfältig. Es werden keine Finanzdaten übertragen.',
+                    navLegal: 'Impressum',
+                    navPrivacy: 'Datenschutz',
+                    navContact: 'Kontakt'
+                },
+                es: {
+                    dir: 'ltr',
+                    pageTitle: 'Contacto y Soporte — Kakeibō',
+                    brandSub: 'Finanzas conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Oscuro',
+                    returnApp: '← Volver a la aplicación',
+                    eyebrow: 'Soporte de Horizon Management',
+                    heading: 'Contacto y Asistencia',
+                    subtitle: '¿Necesitas ayuda con Kakeibō, soporte técnico o quieres compartir una sugerencia? Envía tu mensaje directamente al equipo de Horizon Management.',
+                    subjectLbl: 'Asunto',
+                    optGeneral: 'Pregunta general',
+                    optSupport: 'Soporte técnico',
+                    optSuggestion: 'Sugerencia de mejora',
+                    optPrivacy: 'Privacidad',
+                    nameLbl: 'Tu nombre (opcional)',
+                    namePh: 'Ej. Lucía',
+                    replyEmailLbl: 'Correo de respuesta (opcional)',
+                    replyEmailPh: 'tu@ejemplo.com',
+                    messageLbl: 'Tu mensaje',
+                    messagePh: 'Describe tu pregunta, sugerencia o el comportamiento observado...',
+                    submitBtn: 'Enviar',
+                    sendingBtn: 'Enviando...',
+                    statusSuccess: 'Mensaje enviado con éxito. ¡Gracias por escribirnos!',
+                    statusError: 'No se pudo enviar el mensaje ahora mismo. Inténtalo de nuevo.',
+                    statusOffline: 'Se requiere conexión a internet para enviar tu mensaje.',
+                    statusEmailInvalid: 'Introduce una dirección de correo válida.',
+                    formHint: 'Respondemos personalmente a cada consulta. No se transmite ningún dato financiero.',
+                    navLegal: 'Aviso legal',
+                    navPrivacy: 'Privacidad',
+                    navContact: 'Contacto'
+                },
+                pt: {
+                    dir: 'ltr',
+                    pageTitle: 'Contacto e Suporte — Kakeibō',
+                    brandSub: 'Finanças conscientes',
+                    themeLight: '☀ Claro',
+                    themeDark: '☾ Escuro',
+                    returnApp: '← Voltar à aplicação',
+                    eyebrow: 'Suporte Horizon Management',
+                    heading: 'Contacto e Assistência',
+                    subtitle: 'Precisa de ajuda com o Kakeibō, apoio técnico ou quer partilhar uma sugestão? Envie a sua mensagem diretamente à equipa Horizon Management.',
+                    subjectLbl: 'Assunto',
+                    optGeneral: 'Questão geral',
+                    optSupport: 'Suporte técnico',
+                    optSuggestion: 'Sugestão de melhoria',
+                    optPrivacy: 'Privacidade',
+                    nameLbl: 'O seu nome (opcional)',
+                    namePh: 'Ex. Inês',
+                    replyEmailLbl: 'E-mail de resposta (opcional)',
+                    replyEmailPh: 'voce@exemplo.com',
+                    messageLbl: 'A sua mensagem',
+                    messagePh: 'Descreva a sua questão, sugestão ou o comportamento observado...',
+                    submitBtn: 'Enviar',
+                    sendingBtn: 'A enviar...',
+                    statusSuccess: 'Mensagem enviada com sucesso. Obrigado pelo seu contacto!',
+                    statusError: 'Não foi possível enviar a mensagem agora. Tente novamente.',
+                    statusOffline: 'É necessária ligação à internet para enviar a mensagem.',
+                    statusEmailInvalid: 'Introduza um endereço de e-mail válido.',
+                    formHint: 'Dedicamos tempo a responder a cada pedido. Nenhum dado financeiro é transmitido.',
+                    navLegal: 'Menções legais',
+                    navPrivacy: 'Privacidade',
+                    navContact: 'Contacto'
+                },
+                ar: {
+                    dir: 'rtl',
+                    pageTitle: 'التواصل والدعم — Kakeibō',
+                    brandSub: 'إدارة مالية واعية',
+                    themeLight: '☀ فاتح',
+                    themeDark: '☾ داكن',
+                    returnApp: 'العودة إلى التطبيق →',
+                    eyebrow: 'دعم Horizon Management',
+                    heading: 'التواصل والمساعدة',
+                    subtitle: 'هل تحتاج إلى مساعدة حول Kakeibō أو دعم فني أو ترغب في مشاركة اقتراح؟ أرسل رسالتك مباشرة إلى فريق Horizon Management.',
+                    subjectLbl: 'الموضوع',
+                    optGeneral: 'سؤال عام',
+                    optSupport: 'دعم فني',
+                    optSuggestion: 'اقتراح تحسين',
+                    optPrivacy: 'الخصوصية',
+                    nameLbl: 'اسمك (اختياري)',
+                    namePh: 'مثال: سارة',
+                    replyEmailLbl: 'بريد الرد (اختياري)',
+                    replyEmailPh: 'you@example.com',
+                    messageLbl: 'رسالتك',
+                    messagePh: 'صف سؤالك أو اقتراحك أو المشكلة التي لاحظتها...',
+                    submitBtn: 'إرسال',
+                    sendingBtn: 'جارٍ الإرسال...',
+                    statusSuccess: 'تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا!',
+                    statusError: 'تعذر إرسال الرسالة حالياً. يرجى المحاولة مرة أخرى.',
+                    statusOffline: 'يلزم توفر اتصال بالإنترنت لإرسال رسالتك.',
+                    statusEmailInvalid: 'يرجى إدخال عنوان بريد إلكتروني صحيح.',
+                    formHint: 'نخصص وقتاً للرد على كل طلب. لا يتم إرسال أي بيانات مالية.',
+                    navLegal: 'الإشعار القانوني',
+                    navPrivacy: 'الخصوصية',
+                    navContact: 'اتصل بنا'
+                },
+                th: {
+                    dir: 'ltr',
+                    pageTitle: 'ติดต่อและช่วยเหลือ — Kakeibō',
+                    brandSub: 'การเงินอย่างมีสติ',
+                    themeLight: '☀ สว่าง',
+                    themeDark: '☾ มืด',
+                    returnApp: '← กลับไปยังแอป',
+                    eyebrow: 'ฝ่ายสนับสนุน Horizon Management',
+                    heading: 'ติดต่อและขอความช่วยเหลือ',
+                    subtitle: 'ต้องการความช่วยเหลือเกี่ยวกับ Kakeibō การสนับสนุนทางเทคนิค หรืออยากแบ่งปันข้อเสนอแนะ? ส่งข้อความถึงทีม Horizon Management ได้โดยตรง',
+                    subjectLbl: 'หัวข้อ',
+                    optGeneral: 'คำถามทั่วไป',
+                    optSupport: 'การสนับสนุนทางเทคนิค',
+                    optSuggestion: 'ข้อเสนอแนะเพื่อปรับปรุง',
+                    optPrivacy: 'ความเป็นส่วนตัว',
+                    nameLbl: 'ชื่อของคุณ (ไม่บังคับ)',
+                    namePh: 'เช่น มินตรา',
+                    replyEmailLbl: 'อีเมลสำหรับตอบกลับ (ไม่บังคับ)',
+                    replyEmailPh: 'you@example.com',
+                    messageLbl: 'ข้อความของคุณ',
+                    messagePh: 'อธิบายคำถาม ข้อเสนอแนะ หรือปัญหาที่พบ...',
+                    submitBtn: 'ส่ง',
+                    sendingBtn: 'กำลังส่ง...',
+                    statusSuccess: 'ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อเรา!',
+                    statusError: 'ไม่สามารถส่งข้อความได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง',
+                    statusOffline: 'จำเป็นต้องเชื่อมต่ออินเทอร์เน็ตเพื่อส่งข้อความ',
+                    statusEmailInvalid: 'กรุณากรอกอีเมลให้ถูกต้อง',
+                    formHint: 'เราใส่ใจตอบทุกข้อความ ไม่มีข้อมูลทางการเงินถูกส่งออกไป',
+                    navLegal: 'ข้อมูลทางกฎหมาย',
+                    navPrivacy: 'ความเป็นส่วนตัว',
+                    navContact: 'ติดต่อ'
+                },
+                ja: {
+                    dir: 'ltr',
+                    pageTitle: 'お問い合わせ・サポート — Kakeibō',
+                    brandSub: 'マインドフルな家計管理',
+                    themeLight: '☀ ライト',
+                    themeDark: '☾ ダーク',
+                    returnApp: '← アプリに戻る',
+                    eyebrow: 'Horizon Management サポート',
+                    heading: 'お問い合わせ・サポート',
+                    subtitle: 'Kakeibō の使い方や技術サポート、改善のご提案などがございましたら、Horizon Management チームまで直接メッセージをお送りください。',
+                    subjectLbl: '件名',
+                    optGeneral: '一般的なご質問',
+                    optSupport: '技術サポート',
+                    optSuggestion: '改善のご提案',
+                    optPrivacy: 'プライバシーについて',
+                    nameLbl: 'お名前（任意）',
+                    namePh: '例：さくら',
+                    replyEmailLbl: '返信用メール（任意）',
+                    replyEmailPh: 'you@example.com',
+                    messageLbl: 'メッセージ内容',
+                    messagePh: 'ご質問、ご提案、または確認された症状をご記入ください...',
+                    submitBtn: '送信',
+                    sendingBtn: '送信中...',
+                    statusSuccess: 'メッセージを送信しました。お問い合わせありがとうございます！',
+                    statusError: '現在メッセージを送信できません。もう一度お試しください。',
+                    statusOffline: 'メッセージを送信するにはインターネット接続が必要です。',
+                    statusEmailInvalid: '有効なメールアドレスを入力してください。',
+                    formHint: 'すべてのお問い合わせに丁寧にお返事いたします。家計データは送信されません。',
+                    navLegal: '法的表記',
+                    navPrivacy: 'プライバシー',
+                    navContact: 'お問い合わせ'
+                },
+                zh: {
+                    dir: 'ltr',
+                    pageTitle: '联系与支持 — Kakeibō',
+                    brandSub: '正念财务管理',
+                    themeLight: '☀ 浅色',
+                    themeDark: '☾ 深色',
+                    returnApp: '← 返回应用',
+                    eyebrow: 'Horizon Management 支持团队',
+                    heading: '联系与帮助',
+                    subtitle: '需要 Kakeibō 使用帮助、技术支持或想分享改进建议？请直接向 Horizon Management 团队发送消息。',
+                    subjectLbl: '主题',
+                    optGeneral: '常规咨询',
+                    optSupport: '技术支持',
+                    optSuggestion: '改进建议',
+                    optPrivacy: '隐私相关',
+                    nameLbl: '您的称呼（选填）',
+                    namePh: '例如：林女士',
+                    replyEmailLbl: '回复邮箱（选填）',
+                    replyEmailPh: 'you@example.com',
+                    messageLbl: '您的留言',
+                    messagePh: '请描述您的问题、建议或遇到的情况...',
+                    submitBtn: '发送',
+                    sendingBtn: '正在发送...',
+                    statusSuccess: '消息发送成功，感谢您的反馈！',
+                    statusError: '暂时无法发送消息，请稍后重试。',
+                    statusOffline: '发送消息需要连接互联网。',
+                    statusEmailInvalid: '请输入有效的电子邮箱地址。',
+                    formHint: '我们会认真回复每一条咨询，不会传输任何财务数据。',
+                    navLegal: '法律声明',
+                    navPrivacy: '隐私政策',
+                    navContact: '联系我们'
+                }
+            };
+
+            function resolveLang() {
+                try {
+                    const urlLang = new URLSearchParams(window.location.search).get('lang');
+                    if (urlLang && I18N[urlLang]) return urlLang;
+                } catch {}
+                try {
+                    const saved = localStorage.getItem(LANG_KEY);
+                    if (saved && I18N[saved]) return saved;
+                } catch {}
+                return 'fr';
+            }
+
+            let activeLang = resolveLang();
+            let emailJsReady = false;
+
+            function applyTheme() {
+                const saved = localStorage.getItem(THEME_KEY);
+                const isDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.classList.toggle('dark', isDark);
+                const dict = I18N[activeLang] || I18N.fr;
+                const btn = document.getElementById('themeToggleBtn');
+                if (btn) btn.textContent = isDark ? dict.themeLight : dict.themeDark;
+            }
+
+            function applyLang(lang) {
+                activeLang = I18N[lang] ? lang : 'fr';
+                const dict = I18N[activeLang];
+                document.documentElement.lang = activeLang;
+                document.documentElement.dir = dict.dir || 'ltr';
+                document.title = dict.pageTitle;
+                const sel = document.getElementById('pageLangSelect');
+                if (sel) sel.value = activeLang;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (key && dict[key] !== undefined) el.textContent = dict[key];
+                });
+                const nameInp = document.getElementById('contactName');
+                const replyInp = document.getElementById('contactReplyEmail');
+                const msgInp = document.getElementById('contactMessage');
+                if (nameInp && dict.namePh) nameInp.placeholder = dict.namePh;
+                if (replyInp && dict.replyEmailPh) replyInp.placeholder = dict.replyEmailPh;
+                if (msgInp && dict.messagePh) msgInp.placeholder = dict.messagePh;
+                document.querySelectorAll('[data-cross-page]').forEach(function (link) {
+                    const base = link.getAttribute('data-cross-page');
+                    if (base) link.setAttribute('href', base + '?lang=' + encodeURIComponent(activeLang));
+                });
+                applyTheme();
+            }
+
+            function showStatus(text, type) {
+                const box = document.getElementById('contactStatusBox');
+                if (!box) return;
+                box.textContent = text;
+                box.className = 'status-box ' + (type === 'success' ? 'success' : 'error');
+            }
+
+            function ensureEmailJs() {
+                return new Promise(function (resolve, reject) {
+                    if (window.emailjs && typeof window.emailjs.send === 'function') {
+                        if (!emailJsReady) {
+                            try { window.emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY }); } catch {}
+                            emailJsReady = true;
+                        }
+                        resolve();
+                        return;
+                    }
+                    const s = document.createElement('script');
+                    s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+                    s.async = true;
+                    s.onload = function () {
+                        if (window.emailjs && typeof window.emailjs.send === 'function') {
+                            try { window.emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY }); } catch {}
+                            emailJsReady = true;
+                            resolve();
+                        } else {
+                            reject(new Error('EMAILJS_LOAD_ERROR'));
+                        }
+                    };
+                    s.onerror = function () { reject(new Error('EMAILJS_LOAD_ERROR')); };
+                    document.head.appendChild(s);
+                });
+            }
+
+            applyLang(activeLang);
+
+            document.getElementById('pageLangSelect')?.addEventListener('change', function (e) {
+                const next = e.target.value;
+                if (!I18N[next]) return;
+                try { localStorage.setItem(LANG_KEY, next); } catch {}
+                try {
+                    const u = new URL(window.location.href);
+                    u.searchParams.set('lang', next);
+                    window.history.replaceState({}, '', u.toString());
+                } catch {}
+                applyLang(next);
+            });
+            document.getElementById('themeToggleBtn')?.addEventListener('click', function () {
+                const nextDark = !document.documentElement.classList.contains('dark');
+                localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+                applyTheme();
+            });
+            document.getElementById('returnAppBtn')?.addEventListener('click', function (e) {
+                if (window.opener && !window.opener.closed) {
+                    e.preventDefault();
+                    window.close();
+                }
+            });
+
+            document.getElementById('contactDirectForm')?.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const dict = I18N[activeLang] || I18N.fr;
+                const selectEl = document.getElementById('contactSubject');
+                const topic = selectEl && selectEl.selectedOptions && selectEl.selectedOptions[0]
+                    ? selectEl.selectedOptions[0].textContent
+                    : (selectEl ? selectEl.value : '');
+                const name = (document.getElementById('contactName').value || '').trim();
+                const replyEmail = (document.getElementById('contactReplyEmail').value || '').trim();
+                const message = (document.getElementById('contactMessage').value || '').trim();
+
+                if (replyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail)) {
+                    showStatus(dict.statusEmailInvalid, 'error');
+                    return;
+                }
+                if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                    showStatus(dict.statusOffline, 'error');
+                    return;
+                }
+
+                const sendBtn = document.getElementById('contactSendBtn');
+                const sendLabel = document.getElementById('contactSendLabel');
+                if (sendBtn) sendBtn.disabled = true;
+                if (sendLabel) sendLabel.textContent = dict.sendingBtn;
+
+                try {
+                    await ensureEmailJs();
+                    const templateId = String(EMAILJS_CONFIG.CONTACT_TEMPLATE_ID || EMAILJS_CONFIG.TEMPLATE_ID || '').trim();
+                    const bodyText = [
+                        name ? (dict.nameLbl + ': ' + name) : '',
+                        replyEmail ? (dict.replyEmailLbl + ': ' + replyEmail) : '',
+                        dict.subjectLbl + ': ' + topic,
+                        '',
+                        message
+                    ].filter(function (l, i, arr) { return l !== '' || (i > 0 && arr[i - 1] !== ''); }).join('\n');
+
+                    const senderName = name || 'Utilisateur Kakeibō';
+                    const sentTime = new Date().toLocaleString(activeLang || 'fr');
+                    await window.emailjs.send(
+                        EMAILJS_CONFIG.SERVICE_ID,
+                        templateId,
+                        {
+                            title: '[Kakeibō] ' + topic,
+                            name: senderName,
+                            email: replyEmail || '',
+                            reply_to: replyEmail || '',
+                            message: message,
+                            time: sentTime,
+                            from_name: senderName,
+                            subject: '[Kakeibō] ' + topic,
+                            lang: activeLang.toUpperCase(),
+                            email_subject: '[Kakeibō] ' + topic,
+                            email_heading: topic,
+                            email_body: bodyText,
+                            email_cta: 'Kakeibō Pro',
+                            reset_link: window.location.origin + window.location.pathname,
+                            email_footer: 'Kakeibō • ' + activeLang.toUpperCase()
+                        },
+                        { publicKey: EMAILJS_CONFIG.PUBLIC_KEY }
+                    );
+                    document.getElementById('contactMessage').value = '';
+                    showStatus(dict.statusSuccess, 'success');
+                } catch (err) {
+                    showStatus((typeof navigator !== 'undefined' && navigator.onLine === false) ? dict.statusOffline : dict.statusError, 'error');
+                } finally {
+                    if (sendBtn) sendBtn.disabled = false;
+                    if (sendLabel) sendLabel.textContent = dict.submitBtn;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
