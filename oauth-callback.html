@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Kakeibō Pro</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #F8F7F4; color: #14171F; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+    .card { background: #fff; border: 1px solid #E6E4DD; border-radius: 20px; padding: 28px 24px; max-width: 360px; width: 100%; }
+    a { display: inline-block; margin-top: 16px; padding: 12px 20px; background: #254EDB; color: #fff; text-decoration: none; border-radius: 14px; font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 style="margin:0 0 8px;font-size:18px;">Retour vers Kakeibō Pro…</h1>
+    <p style="margin:0;font-size:13px;color:#64748B;">Si l'application ne s'ouvre pas automatiquement, appuyez sur le bouton ci-dessous.</p>
+    <a id="openAppBtn" href="kakeibopro://oauth-callback">Ouvrir Kakeibō Pro</a>
+  </div>
+  <script>
+    const target = 'kakeibopro://oauth-callback' + (window.location.search || '') + (window.location.hash || '');
+    document.getElementById('openAppBtn').href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
